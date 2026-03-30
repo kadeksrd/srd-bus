@@ -150,7 +150,7 @@ class Booking extends Model
             ->update(['status' => 'booked']);
     }
 
-    public function markAsCancelled(string $reason = null): void
+    public function markAsCancelled(? string $reason = null): void
     {
         $this->update([
             'status'      => BookingStatus::Cancelled,

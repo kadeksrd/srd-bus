@@ -52,7 +52,7 @@
                   Pemesanan Saya
                 </span>
               </Link>
-              <div class="relative" v-click-outside="() => userMenuOpen = false">
+              <div class="relative" ref="userMenuRef">
                 <button
                   @click="userMenuOpen = !userMenuOpen"
                   class="flex items-center gap-2 px-3 py-1.5 rounded-xl
@@ -206,10 +206,14 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { Link } from '@inertiajs/vue3'
+import { onClickOutside } from '@vueuse/core'
 
 const scrolled = ref(false)
 const mobileMenuOpen = ref(false)
 const userMenuOpen = ref(false)
+const userMenuRef = ref(null)
+
+onClickOutside(userMenuRef, () => { userMenuOpen.value = false })
 
 const whatsapp = '6281234567890'
 const whatsappFormatted = '+62 812-3456-7890'
