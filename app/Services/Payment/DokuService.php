@@ -2,7 +2,7 @@
 
 namespace App\Services\Payment;
 
-use App\Models\Booking;
+use App\Models\Ticket;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -21,7 +21,7 @@ class DokuService implements PaymentGatewayInterface
 
     public function getGatewayName(): string { return 'doku'; }
 
-    public function createCharge(Booking $booking): PaymentResult
+    public function createCharge(Ticket $ticket): PaymentResult
     {
         try {
             $requestId  = 'SPT-' . uniqid();
@@ -29,20 +29,20 @@ class DokuService implements PaymentGatewayInterface
 
             $body = [
                 'order'   => [
-                    'invoice_number' => $booking->code,
-                    'line_items'     => $this->buildLineItems($booking),
-                    'amount'         => $booking->total_amount,
+                    'invoice_number' => $ticket->code,
+                    'line_items'     => $this->buildLineItems($ticket),
+                    'amount'         => $ticket->total_amount,
                     'currency'       => 'IDR',
                     'callback_url'   => route('webhook.doku'),
-                    'callback_url_cancel' => route('payment.failed', ['booking' => $booking->code]),
+                    'callback_url_cancel' => route('payment.failed', ['ticket' => $ticket->code]),
                 ],
                 'payment' => [
-                    'payment_due_date' => config('sipetik.booking.expiry_minutes', 30),
+                    'payment_due_date' => config('sipetik.ticket.expiry_minutes', 30),
                 ],
                 'customer' => [
-                    'name'  => $booking->contact_name,
-                    'email' => $booking->contact_email,
-                    'phone' => $booking->contact_phone,
+                    'name'  => $ticket->contact_name,
+                    'email' => $ticket->contact_email,
+                    'phone' => $ticket->contact_phone,
                 ],
             ];
 
@@ -69,20 +69,20 @@ class DokuService implements PaymentGatewayInterface
                 success:              true,
                 gateway:              'doku',
                 gatewayTransactionId: $data['response']['session']['id'] ?? $requestId,
-                gatewayOrderId:       $booking->code,
-                amount:               $booking->total_amount,
+                gatewayOrderId:       $ticket->code,
+                amount:               $ticket->total_amount,
                 paymentMethod:        'checkout',
                 vaNumber:             null,
                 paymentCode:          null,
                 redirectUrl:          $checkoutUrl,
                 snapToken:            null,
                 qrString:             null,
-                expiresAt:            $booking->expires_at->toIso8601String(),
+                expiresAt:            $ticket->expires_at->toIso8601String(),
                 rawResponse:          $data,
             );
 
         } catch (\Throwable $e) {
-            Log::error('DOKU createCharge failed', ['booking' => $booking->code, 'error' => $e->getMessage()]);
+            Log::error('DOKU createCharge failed', ['ticket' => $ticket->code, 'error' => $e->getMessage()]);
             return PaymentResult::failed('doku', $e->getMessage());
         }
     }
@@ -103,7 +103,7 @@ class DokuService implements PaymentGatewayInterface
 
         return new PaymentWebhookResult(
             success:              true,
-            bookingCode:          $invoiceNumber,
+            ticketCode:          $invoiceNumber,
             transactionStatus:    $transactionStatus,
             gatewayTransactionId: $transId,
             amount:               $amount,
@@ -141,10 +141,10 @@ class DokuService implements PaymentGatewayInterface
         return base64_encode(hash_hmac('sha256', $components, $this->secretKey, true));
     }
 
-    private function buildLineItems(Booking $booking): array
+    private function buildLineItems(Ticket $ticket): array
     {
         $items = [];
-        foreach ($booking->passengers as $p) {
+        foreach ($ticket->passengers as $p) {
             $items[] = [
                 'id'      => $p->seat_number,
                 'name'    => "Tiket Bus - Kursi {$p->seat_number}",

@@ -46,7 +46,7 @@ class SanitizeInput
                 $trimmed = trim($value);
 
                 // Strip HTML tags from passenger names, contact info
-                // (allow nothing — bus booking doesn't need HTML)
+                // (allow nothing — bus ticket doesn't need HTML)
                 $data[$key] = strip_tags($trimmed);
             }
         }

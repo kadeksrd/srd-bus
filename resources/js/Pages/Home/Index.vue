@@ -1,76 +1,49 @@
 <template>
   <AppLayout>
     <Head>
-      <title>{{ meta.title }}</title>
+      <title>{{ meta.title }} | Pengalaman Perjalanan Mewah</title>
       <meta name="description" :content="meta.description" />
-      <meta property="og:title" :content="meta.title" />
-      <meta property="og:description" :content="meta.description" />
-      <meta property="og:image" :content="meta.og_image" />
     </Head>
 
     <!-- ═══════════════════════════════════════════════
          HERO SECTION
     ══════════════════════════════════════════════════ -->
-    <section class="relative min-h-[88vh] flex items-center overflow-hidden">
-
-      <!-- Background: deep diagonal gradient + pattern -->
-      <div class="absolute inset-0 bg-hero-gradient"></div>
-
-      <!-- Decorative circles -->
-      <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full
-                  bg-white/5 -translate-y-1/4 translate-x-1/4 blur-3xl"></div>
-      <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full
-                  bg-primary-900/30 translate-y-1/3 -translate-x-1/4 blur-3xl"></div>
-
-      <!-- Animated bus route lines (decorative) -->
-      <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <svg class="absolute w-full h-full opacity-5" viewBox="0 0 1440 800" preserveAspectRatio="none">
-          <path d="M0,400 Q360,200 720,400 T1440,400" stroke="white" stroke-width="2" fill="none" stroke-dasharray="8,12"/>
-          <path d="M0,500 Q360,300 720,500 T1440,500" stroke="white" stroke-width="1.5" fill="none" stroke-dasharray="6,10"/>
-          <path d="M0,300 Q360,100 720,300 T1440,300" stroke="white" stroke-width="1" fill="none" stroke-dasharray="4,8"/>
-        </svg>
+    <section class="relative min-h-[95vh] flex items-center pt-20 overflow-hidden">
+      
+      <!-- Background Image with Overlay -->
+      <div class="absolute inset-0 z-0">
+        <img 
+          src="/images/hero/luxury_bus_interior.png" 
+          alt="Elite Bus Interior" 
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#10347F]/80 via-[#10347F]/40 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#F9FAFB] via-transparent to-black/20"></div>
       </div>
 
-      <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="grid lg:grid-cols-[1fr_520px] gap-10 items-center">
-
-          <!-- Left: Copy -->
-          <div class="text-white animate-slide-up">
-            <!-- Badge -->
-            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm
-                        rounded-full px-4 py-1.5 text-sm font-medium mb-6 border border-white/20">
-              <span class="w-2 h-2 rounded-full bg-accent-green animate-pulse-soft"></span>
-              {{ totalSchedules }}+ jadwal SRD Bus tersedia hari ini
-            </div>
-
-            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
-              Perjalanan<br>
-              <span class="text-accent-yellow">Lebih Mudah</span><br>
-              <span class="text-white/90 text-4xl sm:text-5xl lg:text-6xl">bersama SRD Bus</span>
+      <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 items-center">
+          
+          <!-- Left: Hero Text -->
+          <div class="text-white max-w-2xl animate-slide-up">
+            <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl font-extrabold leading-[0.9] tracking-tighter mb-8">
+               Perjalanan <span class="text-[#F8621B]">Elite</span> Anda.
             </h1>
-
-            <p class="text-white/75 text-lg leading-relaxed max-w-md mb-8">
-              Pesan tiket bus antar kota di Indonesia dengan mudah.
-              Ratusan rute PO Bus terpercaya, harga terjangkau,
-              konfirmasi instan.
+            <p class="text-white/80 text-base sm:text-lg font-medium leading-relaxed max-w-lg mb-10">
+               Jelajahi keindahan nusantara dengan kenyamanan kelas atas, keamanan terjamin, dan layanan legendaris. Ruang tunggu mewah di atas roda menunggu Anda.
             </p>
-
-            <!-- Trust badges -->
-            <div class="flex flex-wrap gap-4">
-              <div v-for="badge in trustBadges" :key="badge.label"
-                class="flex items-center gap-2 text-white/80 text-sm">
-                <div class="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center text-base">✓</div>
-                {{ badge.label }}
-              </div>
+            
+            <div class="flex flex-wrap gap-8">
+               <div v-for="info in heroQuickLinkIndo" :key="info.label" class="border-l-2 border-[#F8621B] pl-4">
+                  <div class="text-[10px] uppercase tracking-widest text-white/50 mb-1">{{ info.label }}</div>
+                  <div class="text-sm font-bold">{{ info.value }}</div>
+               </div>
             </div>
           </div>
 
           <!-- Right: Search Form -->
-          <div class="animate-slide-up" style="animation-delay: 0.1s">
-            <div class="mb-3 text-white/90 font-semibold text-sm uppercase tracking-wider">
-              🔍 Cari Jadwal Bus
-            </div>
-            <SearchForm
+          <div class="animate-slide-up" style="animation-delay: 0.15s">
+            <SearchForm 
               :cities="allCities"
               :initial-origin="initialSearch?.origin"
               :initial-destination="initialSearch?.destination"
@@ -80,101 +53,128 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Wave divider -->
-      <div class="absolute bottom-0 left-0 right-0">
-        <svg viewBox="0 0 1440 80" fill="none" class="w-full text-surface-light" preserveAspectRatio="none">
-          <path d="M0,80 C360,0 1080,0 1440,80 L1440,80 L0,80 Z" fill="currentColor"/>
+    <!-- ═══════════════════════════════════════════════
+         PROMO CARDS
+    ══════════════════════════════════════════════════ -->
+    <section class="relative z-20 -mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
+      <div class="grid md:grid-cols-2 gap-6">
+        
+        <!-- Card 1: Rewards -->
+        <div class="group relative bg-[#10347F] rounded-2xl overflow-hidden p-8 sm:p-10 shadow-2xl transition-all hover:-translate-y-1">
+          <div class="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/4 opacity-10 pointer-events-none group-hover:scale-110 transition-transform duration-700">
+             <svg class="w-64 h-64 text-white" fill="currentColor" viewBox="0 0 24 24">
+               <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+             </svg>
+          </div>
+          <div class="relative z-10 space-y-6">
+            <div class="bg-[#F8621B] text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded inline-block text-white">Program Loyalitas</div>
+            <h3 class="text-3xl font-display font-extrabold text-white leading-tight">Elite Rewards Club</h3>
+            <p class="text-white/60 text-sm max-w-xs leading-relaxed">Kumpulkan poin setiap kilometer perjalanan dan tukarkan dengan upgrade kelas atau diskon tiket.</p>
+            <a href="#" class="inline-block text-xs font-bold uppercase tracking-widest text-[#F8621B] hover:text-white transition-colors">Daftar Sekarang →</a>
+          </div>
+        </div>
+
+        <!-- Card 2: Destinations -->
+        <div class="group relative bg-white rounded-2xl overflow-hidden p-8 sm:p-10 shadow-xl border border-gray-100 transition-all hover:-translate-y-1">
+           <div class="absolute top-1/2 right-12 -translate-y-1/2 opacity-5 pointer-events-none group-hover:scale-105 transition-transform duration-700">
+             <svg class="w-48 h-48 text-[#10347F]" fill="currentColor" viewBox="0 0 24 24">
+               <path d="M11 20l-1.41-1.41L15.17 13H4v-2h11.17l-5.58-5.59L11 4l8 8-8 8z" />
+             </svg>
+          </div>
+          <div class="relative z-10 space-y-6">
+            <div class="bg-[#10347F] text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded inline-block text-white">Promo Rute Baru</div>
+            <h3 class="text-3xl font-display font-extrabold text-[#10347F] leading-tight">Jelajahi Jawa & Bali</h3>
+            <p class="text-gray-500 text-sm max-w-xs leading-relaxed">Hemat hingga 30% untuk rute langsung yang baru dibuka antara kota-kota pesisir utama.</p>
+            <a href="#" class="inline-block text-xs font-bold uppercase tracking-widest text-[#10347F] hover:text-[#F8621B] transition-colors">Lihat Rute →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         POPULAR ROUTES
+    ══════════════════════════════════════════════════ -->
+    <section class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div class="space-y-4">
+             <div class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#F8621B]">Destinasi Pilihan</div>
+             <h2 class="text-4xl sm:text-5xl font-display font-extrabold text-[#10347F] tracking-tighter">Rute Populer Elite</h2>
+          </div>
+          <p class="text-gray-400 text-xs font-medium uppercase tracking-[0.1em] max-w-xs leading-relaxed">
+            Perjalanan paling diminati, menghadirkan armada Double Decker dan kelas Super Top andalan kami.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <Link
+            v-for="(route, idx) in eliteDestinations"
+            :key="idx"
+            :href="`/bus/${route.slug}`"
+            class="group relative h-[450px] rounded-2xl overflow-hidden shadow-2xl transition-transform hover:-translate-y-2"
+          >
+            <img :src="route.image" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-8 space-y-4">
+               <div class="flex items-center gap-2 text-white/60 text-[10px] font-bold uppercase tracking-widest">
+                 <span>{{ route.origin }}</span>
+                 <svg class="w-3 h-3 text-[#F8621B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                   <path d="M13 7l5 5-5 5M6 7l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                 </svg>
+                 <span>{{ route.destination }}</span>
+               </div>
+               <h4 class="text-2xl font-display font-bold text-white tracking-tight">{{ route.destination }} City</h4>
+               <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                 <div class="text-sm font-semibold text-white">IDR {{ route.price }} <span class="text-[10px] font-normal text-white/50 block">Super Top Class</span></div>
+                 <div class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white group-hover:bg-[#F8621B] group-hover:border-transparent transition-all">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" />
+                    </svg>
+                 </div>
+               </div>
+            </div>
+          </Link>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         TESTIMONIALS
+    ══════════════════════════════════════════════════ -->
+    <section class="py-32 bg-[#F9FAFB] relative overflow-hidden">
+      <div class="absolute top-0 right-0 opacity-[0.03] pointer-events-none translate-x-1/4 -translate-y-1/4">
+        <svg class="w-[800px] h-[800px] text-[#10347F]" fill="currentColor" viewBox="0 0 24 24">
+           <path d="M14.017 21L14.017 18C14.017 16.8954 13.1216 16 12.017 16H10.017C8.91244 16 8.01701 16.8954 8.01701 18L8.01701 21H14.017ZM14.017 21H20.017V18C20.017 13.5817 16.4353 10 12.017 10C7.59873 10 4.01701 13.5817 4.01701 18V21H10.017M12.017 10C14.2261 10 16.017 8.20914 16.017 6C16.017 3.79086 14.2261 2 12.017 2C9.80787 2 8.01701 3.79086 8.01701 6C8.01701 8.20914 9.80787 10 12.017 10Z" />
         </svg>
       </div>
-    </section>
 
-    <!-- ═══════════════════════════════════════════════
-         RUTE POPULER
-    ══════════════════════════════════════════════════ -->
-    <section id="rute-populer" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-end justify-between mb-8">
-        <div>
-          <h2 class="section-title">Rute Populer</h2>
-          <p class="section-subtitle">Rute bus yang paling banyak dipesan penumpang</p>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white shadow-xl mb-8 text-[#F8621B]">
+           <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+             <path d="M14.017 21L14.017 18C14.017 16.8954 13.1216 16 12.017 16H10.017C8.91244 16 8.01701 16.8954 8.01701 18L8.01701 21H14.017ZM14.017 21H20.017V18C20.017 13.5817 16.4353 10 12.017 10C7.59873 10 4.01701 13.5817 4.01701 18V21H10.017M12.017 10C14.2261 10 16.017 8.20914 16.017 6C16.017 3.79086 14.2261 2 12.017 2C9.80787 2 8.01701 3.79086 8.01701 6C8.01701 8.20914 9.80787 10 12.017 10Z" />
+           </svg>
         </div>
-        <Link href="/cari" class="text-sm font-semibold text-primary-600 hover:text-primary-700
-                                  flex items-center gap-1 transition-colors">
-          Lihat Semua
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-          </svg>
-        </Link>
-      </div>
+        <h2 class="text-4xl font-display font-extrabold text-[#10347F] mb-20 tracking-tighter">Cerita Penumpang</h2>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-        <Link
-          v-for="(route, idx) in popularRoutes"
-          :key="route.id"
-          :href="`/bus/${route.origin_slug}-ke-${route.dest_slug}`"
-          class="group card-hover p-4 flex items-center gap-3 animate-fade-in"
-          :style="`animation-delay: ${idx * 0.04}s`"
-        >
-          <div class="w-9 h-9 rounded-xl bg-primary-50 flex items-center justify-center
-                      flex-shrink-0 group-hover:bg-primary-100 transition-colors">
-            <svg class="w-4 h-4 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 6v6m8-6v6M3 10h18M5 18h14a2 2 0 002-2V8a4 4 0 00-4-4H7a4 4 0 00-4 4v8a2 2 0 002 2z"/>
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="text-xs font-bold text-gray-900 truncate">{{ route.origin }}</div>
-            <div class="flex items-center gap-1 my-0.5">
-              <div class="flex-1 h-px bg-gray-200"></div>
-              <svg class="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-              </svg>
-              <div class="flex-1 h-px bg-gray-200"></div>
+        <div class="grid md:grid-cols-3 gap-12 text-left">
+          <div v-for="(story, idx) in stories" :key="idx" class="space-y-6">
+            <div class="flex gap-1 text-[#F8621B]">
+              <svg v-for="s in 5" :key="s" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
             </div>
-            <div class="text-xs font-bold text-primary-600 truncate">{{ route.destination }}</div>
-          </div>
-        </Link>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════
-         SRD BUS — BRAND & STATS STRIP
-    ══════════════════════════════════════════════════ -->
-    <section class="py-16 bg-navy-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
-
-          <!-- Left: Brand copy -->
-          <div class="text-center lg:text-left max-w-lg">
-            <div class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-1.5
-                        text-xs font-semibold text-white/80 uppercase tracking-wider mb-4">
-              🚌 Tentang Kami
-            </div>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">
-              {{ poInfo.name }}
-            </h2>
-            <p class="text-white/60 text-sm leading-relaxed mb-6">
-              {{ poInfo.tagline }} — Kami melayani perjalanan antar kota dengan armada modern,
-              pengemudi berpengalaman, dan pelayanan yang mengutamakan kenyamanan Anda.
-            </p>
-            <a
-              :href="`https://wa.me/${poInfo.whatsapp}`"
-              target="_blank"
-              class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600
-                     text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
-            >
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-              </svg>
-              Hubungi CS Kami
-            </a>
-          </div>
-
-          <!-- Right: Stats grid -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-4 w-full lg:w-auto">
-            <div v-for="stat in brandStats" :key="stat.label"
-              class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
-              <div class="text-3xl font-display font-bold text-white mb-1">{{ stat.value }}</div>
-              <div class="text-xs text-white/50 font-medium">{{ stat.label }}</div>
+            <p class="text-gray-600 text-sm italic font-medium leading-relaxed">"{{ story.content }}"</p>
+            <div class="flex items-center gap-4 pt-4 border-t border-gray-100">
+               <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                  <img :src="`https://ui-avatars.com/api/?name=${story.author}&background=10347F&color=fff`" />
+               </div>
+               <div>
+                 <div class="text-xs font-bold text-[#10347F] uppercase tracking-widest">{{ story.author }}</div>
+                 <div class="text-[10px] text-gray-400 font-medium tracking-wider">{{ story.role }}</div>
+               </div>
             </div>
           </div>
         </div>
@@ -182,73 +182,61 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════
-         HOW IT WORKS
+         APP BANNER
     ══════════════════════════════════════════════════ -->
-    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <h2 class="section-title">Cara Pesan Tiket Bus</h2>
-        <p class="section-subtitle">Cukup 4 langkah mudah, tiket langsung di tangan</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div v-for="(step, idx) in howItWorks" :key="step.title"
-          class="relative text-center animate-fade-in"
-          :style="`animation-delay: ${idx * 0.1}s`"
-        >
-          <!-- Connector line -->
-          <div v-if="idx < howItWorks.length - 1"
-            class="hidden lg:block absolute top-8 left-[60%] right-[-40%] h-px border-t-2 border-dashed border-gray-200 z-0">
+    <section class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+       <div class="bg-[#10347F] rounded-[2.5rem] overflow-hidden relative min-h-[500px] flex items-center shadow-3xl">
+          <!-- Background Pattern -->
+          <div class="absolute inset-0 opacity-10 pointer-events-none mix-blend-overlay">
+             <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5"/></pattern></defs>
+                <rect width="100" height="100" fill="url(#grid)" />
+             </svg>
           </div>
 
-          <div class="relative z-10">
-            <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center
-                        font-display font-bold text-2xl shadow-card"
-                :class="step.bgClass">
-              {{ step.icon }}
-            </div>
-            <div class="inline-flex items-center justify-center w-5 h-5 rounded-full
-                        bg-gray-200 text-gray-600 text-xs font-bold mb-2">
-              {{ idx + 1 }}
-            </div>
-            <h3 class="font-semibold text-gray-900 mb-1">{{ step.title }}</h3>
-            <p class="text-sm text-gray-500 leading-relaxed">{{ step.desc }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
+          <div class="w-full px-12 md:px-20 grid lg:grid-cols-2 gap-12 items-center">
+             <div class="space-y-8 animate-slide-up">
+                <h3 class="text-4xl sm:text-5xl font-display font-extrabold text-white tracking-tighter leading-none">
+                  Pesan Tiket Lebih <br> Mudah Lewat Aplikasi.
+                </h3>
+                <p class="text-white/60 text-lg max-w-sm">Dapatkan diskon khusus aplikasi, pelacakan bus real-time, dan tiket digital dalam satu genggaman.</p>
+                
+                <div class="flex flex-wrap gap-4 pt-4">
+                   <a href="#" class="bg-white px-6 py-3 rounded-lg flex items-center gap-3 hover:bg-white/90 transition-all group">
+                      <div class="bg-[#10347F] p-1 rounded transition-transform group-hover:scale-110">
+                         <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.341c-.551 0-1.002.451-1.002 1.002v3.003c0 .551.451 1.002 1.002 1.002h3.003c.551 0 1.002-.451 1.002-1.002v-3.003c0-.551-.451-1.002-1.002-1.002h-3.003zm-14.02 0c-.551 0-1.002.451-1.002 1.002v3.003c0 .551.451 1.002 1.002 1.002h3.003c.551 0 1.002-.451 1.002-1.002v-3.003c0-.551-.451-1.002-1.002-1.002H3.503zm14.02-12.017c-.551 0-1.002.451-1.002 1.002v3.003c0 .551.451 1.002 1.002 1.002h3.003c.551 0 1.002-.451 1.002-1.002V4.326c0-.551-.451-1.002-1.002-1.002h-3.003zM3.503 3.309c-.551 0-1.002.451-1.002 1.002v3.003c0 .551.451 1.002 1.002 1.002h3.003c.551 0 1.002-.451 1.002-1.002V4.311c0-.551-.451-1.002-1.002-1.002H3.503z" /></svg>
+                      </div>
+                      <div class="leading-none">
+                         <div class="text-[8px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Dapatkan di</div>
+                         <div class="text-xs font-extrabold text-[#10347F] uppercase tracking-tighter">Google Play</div>
+                      </div>
+                   </a>
+                   <a href="#" class="border border-white/20 px-6 py-3 rounded-lg flex items-center gap-3 hover:bg-white/5 transition-all text-white group">
+                      <div class="transition-transform group-hover:scale-110">
+                         <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.1 2.48-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .76-3.27.82-1.31.05-2.31-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91 1.65.05 2.54.67 3.1 1.45-1.42.86-2.48 2.37-2.48 4.29 0 2.02 1.09 3.51 2.67 4.39-.14.41-.37.84-.7 1.34M13 3.5c.73-.83 1.22-1.99 1.1-3.15-1.02.04-2.25.68-2.98 1.54-.66.76-1.24 1.93-1.12 3.05 1.14.09 2.27-.61 3-1.44" /></svg>
+                      </div>
+                      <div class="leading-none">
+                         <div class="text-[8px] font-bold text-white/50 uppercase tracking-widest mb-0.5">Unduh di</div>
+                         <div class="text-xs font-extrabold uppercase tracking-tighter">App Store</div>
+                      </div>
+                   </a>
+                </div>
+             </div>
 
-    <!-- ═══════════════════════════════════════════════
-         CTA BANNER
-    ══════════════════════════════════════════════════ -->
-    <section class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="rounded-3xl bg-hero-gradient p-8 sm:p-12 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
-          <div class="absolute top-0 right-0 w-64 h-64 rounded-full bg-white blur-3xl"></div>
-        </div>
-        <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div class="text-white text-center sm:text-left">
-            <h3 class="font-display text-2xl sm:text-3xl font-bold mb-2">
-              Siap Berangkat? 🚌
-            </h3>
-            <p class="text-white/75">
-              Pesan sekarang dan dapatkan kursi terbaik sebelum kehabisan.
-            </p>
+             <!-- Phone Mockup -->
+             <div class="relative flex justify-center lg:justify-end animate-slide-up" style="animation-delay: 0.3s">
+                <div class="relative w-72 h-[580px] bg-[#0A2660] rounded-[3rem] border-[8px] border-white/5 shadow-3xl overflow-hidden group">
+                   <img src="/images/app/mockup.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                </div>
+             </div>
           </div>
-          <a href="#" @click.prevent="scrollToSearch"
-            class="flex-shrink-0 bg-white text-primary-600 font-bold
-                   px-8 py-4 rounded-2xl hover:bg-gray-50 transition-colors
-                   shadow-lg text-sm">
-            Cari Tiket Sekarang →
-          </a>
-        </div>
-      </div>
+       </div>
     </section>
 
   </AppLayout>
 </template>
 
 <script setup>
-import { computed } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import SearchForm from '@/Components/UI/SearchForm.vue'
@@ -263,51 +251,33 @@ const props = defineProps({
   meta:           { type: Object, default: () => ({}) },
 })
 
-const totalSchedules = computed(() => props.stats.total_schedules ?? 0)
-const totalRoutes     = computed(() => props.stats.total_routes ?? 0)
-
-const trustBadges = [
-  { label: 'Pembayaran Aman'   },
-  { label: 'Konfirmasi Instan' },
-  { label: 'CS 07–22 WIB'     },
-  { label: 'Kursi Terjamin'   },
+const heroQuickLinkIndo = [
+  { label: 'Asal', value: 'Pilih Kota' },
+  { label: 'Tujuan', value: 'Pilih Kota' },
+  { label: 'Tanggal Pergi', value: 'HH / BB / TTTT' },
+  { label: 'Penumpang', value: '1 Dewasa' },
 ]
 
-const brandStats = computed(() => [
-  { value: totalRoutes.value + '+',     label: 'Rute Tersedia'  },
-  { value: totalSchedules.value + '+',  label: 'Jadwal Aktif'   },
-  { value: '4.8★',                      label: 'Rating Penumpang'},
-  { value: '10rb+',                     label: 'Tiket Terjual'  },
-])
-
-const howItWorks = [
-  {
-    icon: '🔍',
-    bgClass: 'bg-primary-50',
-    title: 'Cari Jadwal',
-    desc: 'Masukkan kota asal, tujuan, tanggal, dan jumlah penumpang.',
-  },
-  {
-    icon: '💺',
-    bgClass: 'bg-blue-50',
-    title: 'Pilih Kursi',
-    desc: 'Lihat denah kursi dan pilih posisi yang kamu inginkan.',
-  },
-  {
-    icon: '📝',
-    bgClass: 'bg-yellow-50',
-    title: 'Isi Data',
-    desc: 'Lengkapi data penumpang dan titik naik yang diinginkan.',
-  },
-  {
-    icon: '💳',
-    bgClass: 'bg-green-50',
-    title: 'Bayar & Berangkat',
-    desc: 'Bayar via transfer, e-wallet, atau QRIS. Tiket langsung terkirim!',
-  },
+const eliteDestinations = [
+  { origin: 'Jakarta', destination: 'Solo', slug: 'jakarta-ke-solo', image: 'https://images.unsplash.com/photo-1596701062351-8c2c14d1fdd0?auto=format&fit=crop&q=80&w=800', price: '285.000' },
+  { origin: 'Sby', destination: 'Jkt', slug: 'surabaya-ke-jakarta', image: 'https://images.unsplash.com/photo-1587573088668-cb48a0509191?auto=format&fit=crop&q=80&w=800', price: '315.000' },
+  { origin: 'Malang', destination: 'Jkt', slug: 'malang-ke-jakarta', image: 'https://images.unsplash.com/photo-1570161474130-109ef32a0c64?auto=format&fit=crop&q=80&w=800', price: '335.000' },
 ]
 
-const scrollToSearch = () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
+const stories = [
+  { author: 'Aditya Rahman', role: 'Business Traveler', content: 'The Super Top class felt like a private hotel room. I arrived in Jakarta refreshed and ready for my meeting. Best bus experience in Indonesia.' },
+  { author: 'Siti Aminah', role: 'Regular Passenger', content: 'Their timing is impeccable. As someone who values punctuality, Rosalia Elite is my only choice for long-distance travel.' },
+  { author: 'Budi Santoso', role: 'Frequent Traveler', content: 'The food service was surprisingly good for a bus journey. Clean cabin, professional steward, and very smooth ride.' },
+]
 </script>
+
+<style scoped>
+.animate-slide-up {
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+</style>

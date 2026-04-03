@@ -43,7 +43,7 @@
     <!-- Event mapping table -->
     <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden mb-6">
         <div class="px-5 py-3 bg-gray-50 border-b border-gray-100 flex items-center gap-2">
-            <span class="text-sm font-bold text-gray-700">📊 Event Mapping — Booking Funnel</span>
+            <span class="text-sm font-bold text-gray-700">📊 Event Mapping — Ticket Funnel</span>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm">

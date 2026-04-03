@@ -21,16 +21,18 @@ class SearchController extends Controller
         $travelDate      = Carbon::parse($request->tanggal);
         $passengers      = (int) $request->penumpang;
 
-        // Query jadwal yang tersedia
+        // Query jadwal yang tersedia dengan optimasi Eager Loading & Seat Count
         $schedulesQuery = Schedule::with([
                 'bus.busType',
                 'route.originCity',
                 'route.destinationCity',
-                'boardingPoints' => fn ($q) => $q->where('schedule_boarding_points.is_active', true)
-                                                   ->orderByPivot('sort_order'),
-                'dropPoints'     => fn ($q) => $q->where('schedule_drop_points.is_active', true)
-                                                   ->orderByPivot('sort_order'),
+                'boardingPoints' => fn ($q) => $q->where('city_id', $originCity->id)->orderByPivot('stop_order'),
+                'dropPoints'     => fn ($q) => $q->where('city_id', $destinationCity->id)->orderByPivot('stop_order'),
             ])
+            ->withCount(['seats' => function ($q) use ($travelDate) {
+                $q->where('travel_date', $travelDate->format('Y-m-d'))
+                  ->whereIn('status', ['booked', 'held']);
+            }])
             ->active()
             ->forDate($travelDate)
             ->forRoute($originCity->id, $destinationCity->id);
@@ -39,7 +41,7 @@ class SearchController extends Controller
 
         // Hitung available seats & format data untuk frontend
         $schedules = $rawSchedules->map(function (Schedule $schedule) use ($travelDate, $passengers) {
-            $availableSeats = $schedule->getAvailableSeatsForDate($travelDate->format('Y-m-d'));
+            $availableSeats = $schedule->total_seats - ($schedule->seats_count ?? 0);
 
             // Skip jika kursi tidak cukup
             if ($availableSeats < $passengers) {
@@ -83,9 +85,7 @@ class SearchController extends Controller
                     'id'          => $bp->id,
                     'name'        => $bp->name,
                     'short_name'  => $bp->short_name,
-                    'pickup_time' => $bp->pivot->pickup_time
-                        ? substr($bp->pivot->pickup_time, 0, 5)
-                        : substr($schedule->departure_time, 0, 5),
+                    'pickup_time' => substr($schedule->departure_time, 0, 5),
                     'type'        => $bp->type,
                     'address'     => $bp->address,
                 ])->values()->toArray(),
@@ -94,10 +94,8 @@ class SearchController extends Controller
                     'id'               => $dp->id,
                     'name'             => $dp->name,
                     'short_name'       => $dp->short_name,
-                    'estimated_arrival'=> $dp->pivot->estimated_arrival_time
-                        ? substr($dp->pivot->estimated_arrival_time, 0, 5)
-                        : substr($schedule->arrival_time, 0, 5),
-                    'arrival_day_offset' => $dp->pivot->arrival_day_offset ?? $schedule->arrival_day_offset,
+                    'estimated_arrival'=> substr($schedule->arrival_time, 0, 5),
+                    'arrival_day_offset' => $schedule->arrival_day_offset,
                     'type'             => $dp->type,
                 ])->values()->toArray(),
             ];
@@ -147,8 +145,9 @@ class SearchController extends Controller
                 'kelas' => $request->get('kelas'),
                 'jam'   => $request->get('jam'),
             ],
-            'allCities'       => City::active()->orderByDesc('popularity')
-                ->get(['id', 'name', 'slug', 'province', 'code']),
+            'allCities'       => \Illuminate\Support\Facades\Cache::remember('active_cities', 3600, fn() => 
+                City::active()->orderByDesc('popularity')->get(['id', 'name', 'slug', 'province', 'code'])
+            ),
             'meta'            => [
                 'title'       => $seoTitle,
                 'description' => "Pesan tiket bus " . config('sipetik.po.name')

@@ -69,6 +69,8 @@ export default {
                 'card':    '0 2px 16px 0 rgba(0, 0, 0, 0.08)',
                 'card-lg': '0 8px 40px 0 rgba(0, 0, 0, 0.12)',
                 'primary': '0 4px 24px 0 rgba(229, 25, 25, 0.25)',
+                'navy':    '0 4px 24px 0 rgba(23, 29, 143, 0.20)',
+                'glow':    '0 0 40px 0 rgba(229, 25, 25, 0.15)',
             },
 
             animation: {

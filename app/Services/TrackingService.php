@@ -124,20 +124,20 @@ class TrackingService
     /**
      * GA4 begin_checkout event.
      */
-    public function ga4BeginCheckout(array $booking): array
+    public function ga4BeginCheckout(array $ticket): array
     {
         return [
             'event'     => 'begin_checkout',
             'ecommerce' => [
                 'currency'    => 'IDR',
-                'value'       => $booking['total_amount'] ?? 0,
-                'coupon'      => $booking['promo_code']   ?? '',
+                'value'       => $ticket['total_amount'] ?? 0,
+                'coupon'      => $ticket['promo_code']   ?? '',
                 'items'       => array_map(fn ($seat) => [
                     'item_id'  => $seat,
                     'item_name'=> "Kursi {$seat}",
-                    'price'    => ($booking['subtotal'] ?? 0) / max(count($booking['seat_numbers'] ?? [1]), 1),
+                    'price'    => ($ticket['subtotal'] ?? 0) / max(count($ticket['seat_numbers'] ?? [1]), 1),
                     'quantity' => 1,
-                ], $booking['seat_numbers'] ?? []),
+                ], $ticket['seat_numbers'] ?? []),
             ],
         ];
     }
@@ -145,23 +145,23 @@ class TrackingService
     /**
      * GA4 purchase event — fired after successful payment.
      */
-    public function ga4Purchase(array $booking): array
+    public function ga4Purchase(array $ticket): array
     {
         return [
             'event'     => 'purchase',
             'ecommerce' => [
-                'transaction_id' => $booking['code'] ?? '',
+                'transaction_id' => $ticket['code'] ?? '',
                 'currency'       => 'IDR',
-                'value'          => $booking['total_amount'] ?? 0,
+                'value'          => $ticket['total_amount'] ?? 0,
                 'tax'            => 0,
                 'shipping'       => 0,
-                'coupon'         => $booking['promo_code'] ?? '',
+                'coupon'         => $ticket['promo_code'] ?? '',
                 'items'          => array_map(fn ($seat) => [
                     'item_id'  => $seat,
-                    'item_name'=> "Kursi {$seat} — {$booking['origin_city']} ke {$booking['destination_city']}",
-                    'price'    => ($booking['subtotal'] ?? 0) / max(count($booking['seat_numbers'] ?? [1]), 1),
+                    'item_name'=> "Kursi {$seat} — {$ticket['origin_city']} ke {$ticket['destination_city']}",
+                    'price'    => ($ticket['subtotal'] ?? 0) / max(count($ticket['seat_numbers'] ?? [1]), 1),
                     'quantity' => 1,
-                ], $booking['seat_numbers'] ?? []),
+                ], $ticket['seat_numbers'] ?? []),
             ],
         ];
     }

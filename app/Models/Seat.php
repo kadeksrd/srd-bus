@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Seat extends Model
 {
     protected $fillable = [
-        'schedule_id', 'travel_date', 'floor', 'row', 'column',
+        'schedule_id', 'travel_date', 'floor', 'row_number', 'column_label',
         'seat_number', 'type', 'position', 'is_ladies', 'price',
-        'status', 'held_by_user_id', 'held_by_session', 'held_until', 'booking_id',
+        'status', 'held_by_user_id', 'held_by_session', 'held_until', 'ticket_id',
     ];
 
     protected $casts = [
@@ -23,7 +23,7 @@ class Seat extends Model
     ];
 
     public function schedule(): BelongsTo { return $this->belongsTo(Schedule::class); }
-    public function booking(): BelongsTo  { return $this->belongsTo(Booking::class); }
+    public function ticket(): BelongsTo  { return $this->belongsTo(Ticket::class); }
     public function heldBy(): BelongsTo   { return $this->belongsTo(User::class, 'held_by_user_id'); }
 
     public function isAvailable(): bool

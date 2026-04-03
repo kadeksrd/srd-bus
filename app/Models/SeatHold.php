@@ -19,7 +19,7 @@ class SeatHold extends Model
         'seat_number',
         'user_id',
         'session_id',
-        'booking_id',
+        'ticket_id',
         'expires_at',
     ];
  
@@ -58,10 +58,10 @@ class SeatHold extends Model
     }
  
     /**
-     * Get the booking that owns the seat hold.
+     * Get the ticket that owns the seat hold.
      */
-    public function booking(): BelongsTo
+    public function ticket(): BelongsTo
     {
-        return $this->belongsTo(Booking::class);
+        return $this->belongsTo(Ticket::class);
     }
 }

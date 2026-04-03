@@ -2,14 +2,14 @@
 
 namespace App\Services\Payment;
 
-use App\Models\Booking;
+use App\Models\Ticket;
 
 interface PaymentGatewayInterface
 {
     /**
      * Create a payment charge / transaction at the gateway.
      */
-    public function createCharge(Booking $booking): PaymentResult;
+    public function createCharge(Ticket $ticket): PaymentResult;
 
     /**
      * Handle an incoming webhook payload from the gateway.

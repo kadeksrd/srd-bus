@@ -2,37 +2,37 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\Booking;
-use App\Enums\BookingStatus;
+use App\Models\Ticket;
+use App\Enums\TicketStatus;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Prevents access to checkout/payment for expired or cancelled bookings.
+ * Prevents access to checkout/payment for expired or cancelled tickets.
  */
-class PreventExpiredBooking
+class PreventExpiredTicket
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $booking = $request->route('booking');
+        $ticket = $request->route('ticket');
 
-        if (!$booking instanceof Booking) {
-            $booking = Booking::where('code', $request->route('booking'))->first();
+        if (!$ticket instanceof Ticket) {
+            $ticket = Ticket::where('code', $request->route('ticket'))->first();
         }
 
-        if (!$booking) {
-            return redirect()->route('home')->with('error', 'Booking tidak ditemukan.');
+        if (!$ticket) {
+            return redirect()->route('home')->with('error', 'Ticket tidak ditemukan.');
         }
 
         // Mark as expired if overdue
-        if ($booking->status === BookingStatus::Pending && $booking->expires_at->isPast()) {
-            $booking->markAsExpired();
+        if ($ticket->status === TicketStatus::Pending && $ticket->expires_at->isPast()) {
+            $ticket->markAsExpired();
         }
 
-        if (in_array($booking->status, [BookingStatus::Expired, BookingStatus::Cancelled])) {
+        if (in_array($ticket->status, [TicketStatus::Expired, TicketStatus::Cancelled])) {
             return redirect()->route('home')
-                ->with('error', 'Booking ini sudah kadaluarsa atau dibatalkan. Silakan buat pemesanan baru.');
+                ->with('error', 'Ticket ini sudah kadaluarsa atau dibatalkan. Silakan buat pemesanan baru.');
         }
 
         return $next($request);

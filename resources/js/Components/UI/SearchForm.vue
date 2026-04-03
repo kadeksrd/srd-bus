@@ -1,145 +1,110 @@
 <template>
-  <div class="bg-white rounded-3xl shadow-card-lg border border-gray-100 p-2 max-w-5xl mx-auto">
-    <div class="flex w-fit gap-1 mb-3 p-1 bg-gray-50 rounded-2xl">
-      <button
-        v-for="tab in tabs"
-        :key="tab.value"
-        @click="tripType = tab.value"
-        class="py-2 px-6 text-sm font-semibold rounded-xl transition-all duration-200"
-        :class="
-          tripType === tab.value
-            ? 'bg-white text-red-600 shadow-sm'
-            : 'text-gray-500 hover:text-gray-700'
-        "
-      >
-        {{ tab.label }}
-      </button>
-    </div>
-
-    <div class="flex flex-col lg:flex-row items-stretch gap-2 bg-white">
+  <div class="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 p-6 w-full shadow-[#10347F]/10">
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
       
-      <div class="flex flex-1 flex-col sm:flex-row items-stretch gap-2">
-        <div class="search-field group flex-1 min-w-0">
+      <!-- Origin -->
+      <div class="space-y-1.5">
+        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-1">Keberangkatan</label>
+        <div class="relative group">
           <CityAutocomplete
             v-model="form.origin"
             :cities="cities"
-            label="DARI"
-            placeholder="Kota asal"
+            placeholder="Select City"
             :exclude="form.destination"
-          >
-            <template #icon>
-              <div class="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center">
-                <svg class="w-4 h-4 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <circle cx="12" cy="12" r="3" fill="currentColor" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                </svg>
-              </div>
-            </template>
-          </CityAutocomplete>
-        </div>
-
-        <div class="flex items-center justify-center py-1 flex-shrink-0">
-          <button
-            @click="swapCities"
-            class="w-10 h-10 rounded-xl border-2 border-gray-100 bg-white flex items-center justify-center text-gray-400 hover:border-red-400 hover:text-red-600 hover:rotate-180 transition-all duration-300 active:scale-95 sm:rotate-0"
-            title="Tukar kota"
-          >
-            <svg class="w-5 h-5 sm:rotate-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            class="elite-input"
+          />
+          <div class="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#10347F]/40 group-focus-within:text-[#10347F] transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-          </button>
+          </div>
         </div>
+      </div>
 
-        <div class="search-field group flex-1 min-w-0">
+      <!-- Destination -->
+      <div class="space-y-1.5">
+        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-1">Tujuan Perjalanan</label>
+        <div class="relative group">
           <CityAutocomplete
             v-model="form.destination"
             :cities="cities"
-            label="KE"
-            placeholder="Kota tujuan"
+            placeholder="Select City"
             :exclude="form.origin"
-          >
-            <template #icon>
-              <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
-                <svg class="w-4 h-4 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-            </template>
-          </CityAutocomplete>
+            class="elite-input"
+          />
+          <div class="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#10347F]/40 group-focus-within:text-[#10347F] transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
         </div>
       </div>
 
-      <div class="hidden lg:block w-px h-12 bg-gray-200 self-center mx-1"></div>
+    </div>
 
-      <div class="flex flex-[0.8] flex-col sm:flex-row items-stretch gap-2">
-        <div class="search-field group flex-1">
-          <div class="flex items-center gap-3 w-full">
-            <div class="w-8 h-8 rounded-lg bg-yellow-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-4 h-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-            </div>
-            <div class="flex-1">
-              <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Tanggal Berangkat</label>
-              <input
-                v-model="form.date"
-                type="date"
-                class="date-input w-full bg-transparent text-sm font-bold text-gray-900 outline-none cursor-pointer"
-                :min="today"
-              />
-            </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      
+      <!-- Date -->
+      <div class="space-y-1.5">
+        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-1">Tanggal Pergi</label>
+        <div class="relative group">
+          <input
+            v-model="form.date"
+            type="date"
+            class="elite-input pl-12 pr-4 py-3.5 w-full outline-none transition-all"
+            :min="today"
+          />
+          <div class="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#10347F]/40 group-focus-within:text-[#10347F] transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
           </div>
-        </div>
-
-        <div class="hidden sm:block w-px h-10 bg-gray-100 self-center"></div>
-
-        <div class="search-field group relative flex-1" ref="passengerRef">
-          <div class="flex items-center gap-3 w-full cursor-pointer" @click="passengerOpen = !passengerOpen">
-            <div class="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
-              <svg class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
-            <div class="flex-1">
-              <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Penumpang</label>
-              <div class="text-sm font-bold text-gray-900">
-                {{ form.passengers }} <span class="font-semibold text-gray-600">Penumpang</span>
-              </div>
-            </div>
-          </div>
-
-          <Transition name="dropdown">
-             </Transition>
         </div>
       </div>
+
+      <!-- Passengers -->
+      <div class="space-y-1.5">
+        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-1">Jumlah Penumpang</label>
+        <div class="relative group">
+          <select v-model="form.passengers" class="elite-input pl-12 pr-4 py-3.5 w-full outline-none appearance-none transition-all">
+            <option v-for="n in 6" :key="n" :value="n">{{ n }} Penumpang</option>
+          </select>
+          <div class="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#10347F]/40 group-focus-within:text-[#10347F] transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
     </div>
 
-    <div class="mt-3">
-      <button
-        @click="handleSearch"
-        :disabled="searching"
-        class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-red-200 transition-all active:scale-[0.98] disabled:opacity-70"
-      >
-        <span v-if="!searching" class="flex items-center justify-center gap-2">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          Cari Tiket Bus
-        </span>
-        <span v-else>Mencari...</span>
-      </button>
-    </div>
+    <!-- CTA -->
+    <button
+      @click="handleSearch"
+      :disabled="searching"
+      class="w-full bg-[#F8621B] hover:bg-[#D85215] text-white font-bold text-xs uppercase tracking-[0.2em] py-5 rounded-lg transition-all flex items-center justify-center gap-3 shadow-xl shadow-orange-500/20 active:scale-[0.99] disabled:opacity-50"
+    >
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      {{ searching ? 'Mencari...' : 'Cari Jadwal Perjalanan' }}
+    </button>
+
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
+import { ref } from "vue";
 import { router } from "@inertiajs/vue3";
-import { onClickOutside } from "@vueuse/core";
 import CityAutocomplete from "./CityAutocomplete.vue";
 
 const props = defineProps({
@@ -150,19 +115,8 @@ const props = defineProps({
   initialPassengers: { type: Number, default: 1 },
 });
 
-const maxPassengers = 6;
 const today = new Date().toISOString().split("T")[0];
-
-const tripType = ref("single");
 const searching = ref(false);
-const passengerOpen = ref(false);
-const passengerRef = ref(null);
-const errors = ref({});
-
-const tabs = [
-  { value: "single", label: "Sekali Jalan" },
-  { value: "return", label: "Pulang Pergi" },
-];
 
 const form = ref({
   origin: props.initialOrigin,
@@ -171,31 +125,9 @@ const form = ref({
   passengers: props.initialPassengers || 1,
 });
 
-onClickOutside(passengerRef, () => {
-  passengerOpen.value = false;
-});
-
-const hasErrors = computed(() => Object.keys(errors.value).length > 0);
-
-const swapCities = () => {
-  const tmp = form.value.origin;
-  form.value.origin = form.value.destination;
-  form.value.destination = tmp;
-};
-
-const adjustPassengers = (delta) => {
-  const next = form.value.passengers + delta;
-  if (next >= 1 && next <= maxPassengers) {
-    form.value.passengers = next;
-  }
-};
-
 const validate = () => {
-  errors.value = {};
-  if (!form.value.origin) errors.value.origin = "Pilih kota asal.";
-  if (!form.value.destination) errors.value.destination = "Pilih kota tujuan.";
-  if (!form.value.date) errors.value.date = "Pilih tanggal berangkat.";
-  return Object.keys(errors.value).length === 0;
+  if (!form.value.origin || !form.value.destination || !form.value.date) return false;
+  return true;
 };
 
 const handleSearch = () => {
@@ -219,39 +151,14 @@ const handleSearch = () => {
 </script>
 
 <style scoped>
-.search-field {
-  @apply bg-gray-50 hover:bg-gray-100 transition-colors
-         rounded-2xl px-4 py-3 cursor-pointer;
+.elite-input {
+  @apply bg-[#F3F4F6] border-none rounded-lg text-xs font-bold text-[#10347F] 
+         placeholder:text-gray-400 placeholder:font-medium
+         focus:ring-2 focus:ring-[#10347F]/10 transition-all;
 }
 
-.date-input {
-  position: relative;
-  min-height: 20px;
-  padding: 0;
-  margin: 0;
-  border: none;
-  line-height: normal;
-}
-
-.date-input::-webkit-calendar-picker-indicator {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: auto;
-  height: auto;
-  color: transparent;
-  background: transparent;
-}
-
-.dropdown-enter-active,
-.dropdown-leave-active {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.dropdown-enter-from,
-.dropdown-leave-to {
-  opacity: 0;
-  transform: translateY(-8px) scale(0.98);
+/* Deep customize CityAutocomplete to use pl-12 */
+:deep(.elite-input input) {
+  @apply pl-12 pr-4 py-3.5 w-full bg-transparent border-none focus:ring-0 text-xs font-bold text-[#10347F];
 }
 </style>

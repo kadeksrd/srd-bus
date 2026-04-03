@@ -7,7 +7,7 @@ use App\Services\Payment\MidtransService;
 use App\Services\Payment\XenditService;
 use App\Services\Payment\DokuService;
 use App\Services\SeatGeneratorService;
-use App\Services\BookingService;
+use App\Services\TicketService;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -24,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Business services
         $this->app->bind(SeatGeneratorService::class);
-        $this->app->bind(BookingService::class);
+        $this->app->bind(TicketService::class);
     }
 
     public function boot(): void

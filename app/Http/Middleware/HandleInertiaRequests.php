@@ -47,7 +47,7 @@ class HandleInertiaRequests extends Middleware
                 'po_email'     => config('sipetik.po.email'),
                 'cs_hours'     => config('sipetik.contact.cs_hours'),
                 'currency'     => config('sipetik.currency.symbol'),
-                'max_passengers' => config('sipetik.booking.max_passengers'),
+                'max_passengers' => config('sipetik.ticket.max_passengers'),
             ],
 
             // Tracking pixel IDs (for client-side events)

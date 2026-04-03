@@ -14,7 +14,7 @@ class SearchRequest extends FormRequest
             'asal'        => ['required', 'exists:cities,slug'],
             'tujuan'      => ['required', 'exists:cities,slug', 'different:asal'],
             'tanggal'     => ['required', 'date', 'after_or_equal:today'],
-            'penumpang'   => ['required', 'integer', 'min:1', 'max:' . config('sipetik.booking.max_passengers')],
+            'penumpang'   => ['required', 'integer', 'min:1', 'max:' . config('sipetik.ticket.max_passengers')],
         ];
     }
 
@@ -30,7 +30,7 @@ class SearchRequest extends FormRequest
             'tanggal.after_or_equal' => 'Tanggal tidak boleh di masa lalu.',
             'penumpang.required'   => 'Jumlah penumpang wajib diisi.',
             'penumpang.min'        => 'Minimal 1 penumpang.',
-            'penumpang.max'        => 'Maksimal ' . config('sipetik.booking.max_passengers') . ' penumpang.',
+            'penumpang.max'        => 'Maksimal ' . config('sipetik.ticket.max_passengers') . ' penumpang.',
         ];
     }
 }

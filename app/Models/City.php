@@ -32,14 +32,9 @@ class City extends Model
         return $this->hasMany(Route::class, 'destination_city_id');
     }
 
-    public function boardingPoints(): HasMany
+    public function stops(): HasMany
     {
-        return $this->hasMany(BoardingPoint::class);
-    }
-
-    public function dropPoints(): HasMany
-    {
-        return $this->hasMany(DropPoint::class);
+        return $this->hasMany(Stop::class);
     }
 
     public function scopeActive($query)

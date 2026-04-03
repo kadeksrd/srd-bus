@@ -13,7 +13,7 @@ class Review extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'booking_id',
+        'ticket_id',
         'user_id',
         'po_id',
         'schedule_id',
@@ -41,11 +41,11 @@ class Review extends Model
     ];
  
     /**
-     * Get the booking that owns the review.
+     * Get the ticket that owns the review.
      */
-    public function booking(): BelongsTo
+    public function ticket(): BelongsTo
     {
-        return $this->belongsTo(Booking::class);
+        return $this->belongsTo(Ticket::class);
     }
  
     /**

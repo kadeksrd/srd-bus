@@ -1,6 +1,6 @@
 <template>
   <AppLayout>
-    <Head><title>Pembayaran Berhasil — {{ booking.code }} | {{ poName }}</title></Head>
+    <Head><title>Pembayaran Berhasil — {{ ticket.code }} | {{ poName }}</title></Head>
 
     <div class="max-w-2xl mx-auto px-4 sm:px-6 py-12">
 
@@ -17,7 +17,7 @@
         </h1>
         <p class="text-gray-500 text-sm">
           Tiket kamu sudah terkonfirmasi. E-tiket dikirim ke
-          <strong class="text-gray-700">{{ booking.contact_email }}</strong>
+          <strong class="text-gray-700">{{ ticket.contact_email }}</strong>
         </p>
       </div>
 
@@ -32,7 +32,7 @@
                 {{ poName }} · E-Tiket
               </div>
               <div class="font-display text-2xl font-bold tracking-wider">
-                {{ booking.code }}
+                {{ ticket.code }}
               </div>
             </div>
             <div class="w-12 h-12 bg-white/15 rounded-2xl flex items-center justify-center">
@@ -54,8 +54,8 @@
         <div class="px-6 py-5">
           <div class="flex items-center justify-between gap-4 mb-5">
             <div class="text-center">
-              <div class="font-display text-3xl font-bold text-gray-900">{{ booking.departure_time }}</div>
-              <div class="text-sm font-semibold text-primary-600 mt-1">{{ booking.origin_city }}</div>
+              <div class="font-display text-3xl font-bold text-gray-900">{{ ticket.departure_time }}</div>
+              <div class="text-sm font-semibold text-primary-600 mt-1">{{ ticket.origin_city }}</div>
             </div>
             <div class="flex-1 flex items-center">
               <div class="flex-1 h-px border-t-2 border-dashed border-gray-300"></div>
@@ -64,10 +64,10 @@
             </div>
             <div class="text-center">
               <div class="font-display text-3xl font-bold text-gray-900">
-                {{ booking.departure_time }}
+                {{ ticket.departure_time }}
                 <!-- arrival time would come from schedule but showing departure for simplicity -->
               </div>
-              <div class="text-sm font-semibold text-navy-700 mt-1">{{ booking.destination_city }}</div>
+              <div class="text-sm font-semibold text-navy-700 mt-1">{{ ticket.destination_city }}</div>
             </div>
           </div>
 
@@ -75,20 +75,20 @@
           <div class="grid grid-cols-2 gap-4 pt-4 border-t border-gray-100">
             <div>
               <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Tanggal</div>
-              <div class="font-semibold text-gray-900 text-sm">{{ booking.travel_date_label }}</div>
+              <div class="font-semibold text-gray-900 text-sm">{{ ticket.travel_date_label }}</div>
             </div>
             <div>
               <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Penumpang</div>
-              <div class="font-semibold text-gray-900 text-sm">{{ booking.passenger_count }} orang</div>
+              <div class="font-semibold text-gray-900 text-sm">{{ ticket.passenger_count }} orang</div>
             </div>
             <div>
               <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Titik Naik</div>
-              <div class="font-semibold text-gray-900 text-sm">{{ booking.boarding_point }}</div>
+              <div class="font-semibold text-gray-900 text-sm">{{ ticket.boarding_point }}</div>
             </div>
             <div>
               <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Nomor Kursi</div>
               <div class="font-bold text-primary-600 text-sm tracking-wider">
-                {{ booking.seat_numbers?.join(', ') }}
+                {{ ticket.seat_numbers?.join(', ') }}
               </div>
             </div>
           </div>
@@ -97,7 +97,7 @@
           <div class="mt-4 pt-4 border-t border-gray-100">
             <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Daftar Penumpang</div>
             <div class="space-y-2">
-              <div v-for="(p, i) in booking.passengers" :key="i"
+              <div v-for="(p, i) in ticket.passengers" :key="i"
                 class="flex items-center gap-3 bg-gray-50 rounded-xl px-3 py-2">
                 <span class="w-6 h-6 bg-primary-600 rounded-lg text-white text-2xs font-bold
                              flex items-center justify-center flex-shrink-0">{{ i+1 }}</span>
@@ -111,7 +111,7 @@
         <!-- Total -->
         <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
           <span class="text-sm font-bold text-gray-700">Total Pembayaran</span>
-          <span class="font-display text-xl font-bold text-primary-600">{{ booking.total_formatted }}</span>
+          <span class="font-display text-xl font-bold text-primary-600">{{ ticket.total_formatted }}</span>
         </div>
       </div>
 
@@ -121,7 +121,7 @@
           Lihat Semua Pemesanan
         </Link>
         <a
-          :href="`https://wa.me/${poWhatsapp}?text=Halo, saya ingin konfirmasi booking ${booking.code}`"
+          :href="`https://wa.me/${poWhatsapp}?text=Halo, saya ingin konfirmasi ticket ${ticket.code}`"
           target="_blank"
           class="flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600
                  text-white font-semibold px-5 py-3 rounded-xl text-sm transition-colors"
@@ -136,8 +136,8 @@
       <!-- Note -->
       <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4 text-center">
         <p class="text-sm text-blue-700">
-          📧 E-tiket sudah dikirim ke <strong>{{ booking.contact_email }}</strong>.
-          Tunjukkan kode booking <strong>{{ booking.code }}</strong> kepada petugas bus.
+          📧 E-tiket sudah dikirim ke <strong>{{ ticket.contact_email }}</strong>.
+          Tunjukkan kode ticket <strong>{{ ticket.code }}</strong> kepada petugas bus.
         </p>
       </div>
 
@@ -150,7 +150,7 @@ import { Head, Link } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/AppLayout.vue'
 
 defineProps({
-  booking:    { type: Object, required: true },
+  ticket:    { type: Object, required: true },
   poName:     { type: String, default: 'SRD Bus' },
   poWhatsapp: { type: String, default: '' },
 })

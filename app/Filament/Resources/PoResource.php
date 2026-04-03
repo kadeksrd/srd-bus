@@ -20,6 +20,7 @@ class PoResource extends Resource
     protected static ?string $modelLabel = 'Perusahaan Otobus';
     protected static ?string $pluralModelLabel = 'Daftar PO Bus';
     protected static ?int $navigationSort = 1;
+    protected static bool $shouldRegisterNavigation = false;
 
     public static function form(Form $form): Form
     {

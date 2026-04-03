@@ -16,7 +16,7 @@ class Schedule extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'route_id', 'bus_id', 'po_id', 'slug',
+        'route_id', 'bus_id', 'po_id', 'slug', 'driver_name',
         'departure_time', 'arrival_time', 'arrival_day_offset',
         'duration_minutes', 'base_price', 'child_price',
         'operate_days', 'facilities', 'po_schedule_code',
@@ -54,16 +54,29 @@ class Schedule extends Model
 
     public function boardingPoints(): BelongsToMany
     {
-        return $this->belongsToMany(BoardingPoint::class, 'schedule_boarding_points')
-            ->withPivot('pickup_time', 'sort_order', 'is_active')
-            ->orderByPivot('sort_order');
+        return $this->belongsToMany(Stop::class, 'route_stops', 'route_id', 'stop_id', 'route_id', 'id')
+            ->wherePivot('is_boarding', true)
+            ->withPivot('stop_order')
+            ->orderByPivot('stop_order');
     }
 
     public function dropPoints(): BelongsToMany
     {
-        return $this->belongsToMany(DropPoint::class, 'schedule_drop_points')
-            ->withPivot('estimated_arrival_time', 'arrival_day_offset', 'sort_order', 'is_active')
-            ->orderByPivot('sort_order');
+        return $this->belongsToMany(Stop::class, 'route_stops', 'route_id', 'stop_id', 'route_id', 'id')
+            ->wherePivot('is_dropoff', true)
+            ->withPivot('stop_order')
+            ->orderByPivot('stop_order');
+    }
+
+    public function stopPrices(): HasMany
+    {
+        return $this->hasMany(SchedulePrice::class);
+    }
+
+    public function routeStops(): HasMany
+    {
+        return $this->hasMany(RouteStop::class, 'route_id', 'route_id')
+            ->orderBy('stop_order');
     }
 
     public function seats(): HasMany
@@ -71,9 +84,9 @@ class Schedule extends Model
         return $this->hasMany(ScheduleSeat::class);
     }
 
-    public function bookings(): HasMany
+    public function tickets(): HasMany
     {
-        return $this->hasMany(Booking::class);
+        return $this->hasMany(Ticket::class);
     }
 
     // ─── Scopes ────────────────────────────────────────────

@@ -2,9 +2,9 @@
 
 namespace App\Filament\Widgets;
 
-use App\Enums\BookingStatus;
+use App\Enums\TicketStatus;
 use App\Enums\PaymentStatus;
-use App\Models\Booking;
+use App\Models\Ticket;
 use App\Models\Payment;
 use App\Models\Setting;
 use App\Helpers\Rupiah;
@@ -21,18 +21,18 @@ class PaymentStatsWidget extends BaseWidget
     protected function getStats(): array
     {
         // Today's revenue
-        $todayRevenue = Booking::where('status', BookingStatus::Confirmed)
+        $todayRevenue = Ticket::where('status', TicketStatus::Confirmed)
             ->whereDate('created_at', today())
             ->sum('total_amount');
 
         // This month's revenue
-        $monthRevenue = Booking::where('status', BookingStatus::Confirmed)
+        $monthRevenue = Ticket::where('status', TicketStatus::Confirmed)
             ->whereMonth('created_at', now()->month)
             ->whereYear('created_at', now()->year)
             ->sum('total_amount');
 
         // Pending payments (need attention)
-        $pendingCount = Booking::where('status', BookingStatus::Pending)
+        $pendingCount = Ticket::where('status', TicketStatus::Pending)
             ->where('expires_at', '>', now())
             ->count();
 
@@ -47,7 +47,7 @@ class PaymentStatsWidget extends BaseWidget
             ?? config('payment.default', 'midtrans');
 
         // Yesterday revenue for comparison
-        $yesterdayRevenue = Booking::where('status', BookingStatus::Confirmed)
+        $yesterdayRevenue = Ticket::where('status', TicketStatus::Confirmed)
             ->whereDate('created_at', yesterday())
             ->sum('total_amount');
 
@@ -67,11 +67,11 @@ class PaymentStatsWidget extends BaseWidget
                 ->chart($this->getRevenueChart()),
 
             Stat::make('Revenue Bulan Ini', Rupiah::format($monthRevenue))
-                ->description('Booking terkonfirmasi')
+                ->description('Ticket terkonfirmasi')
                 ->descriptionIcon('heroicon-m-banknotes')
                 ->color('info'),
 
-            Stat::make('Menunggu Pembayaran', $pendingCount . ' booking')
+            Stat::make('Menunggu Pembayaran', $pendingCount . ' ticket')
                 ->description('Belum dibayar')
                 ->descriptionIcon('heroicon-m-clock')
                 ->color($pendingCount > 10 ? 'warning' : 'gray'),
@@ -86,7 +86,7 @@ class PaymentStatsWidget extends BaseWidget
 
     private function getRevenueChart(): array
     {
-        return Booking::where('status', BookingStatus::Confirmed)
+        return Ticket::where('status', TicketStatus::Confirmed)
             ->where('created_at', '>=', now()->subDays(7))
             ->selectRaw('DATE(created_at) as date, SUM(total_amount) as total')
             ->groupBy('date')

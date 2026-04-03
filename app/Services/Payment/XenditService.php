@@ -2,7 +2,7 @@
 
 namespace App\Services\Payment;
 
-use App\Models\Booking;
+use App\Models\Ticket;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -19,31 +19,31 @@ class XenditService implements PaymentGatewayInterface
 
     public function getGatewayName(): string { return 'xendit'; }
 
-    public function createCharge(Booking $booking): PaymentResult
+    public function createCharge(Ticket $ticket): PaymentResult
     {
         try {
             $payload = [
-                'external_id'      => $booking->code,
-                'amount'           => $booking->total_amount,
+                'external_id'      => $ticket->code,
+                'amount'           => $ticket->total_amount,
                 'currency'         => 'IDR',
                 'description'      => "Tiket Bus " . config('sipetik.po.name')
-                    . " - " . $booking->code,
+                    . " - " . $ticket->code,
                 'customer'         => [
-                    'given_names'  => $booking->contact_name,
-                    'email'        => $booking->contact_email,
-                    'mobile_number'=> $booking->contact_phone,
+                    'given_names'  => $ticket->contact_name,
+                    'email'        => $ticket->contact_email,
+                    'mobile_number'=> $ticket->contact_phone,
                 ],
-                'success_redirect_url' => route('payment.success', ['booking' => $booking->code]),
-                'failure_redirect_url' => route('payment.failed',  ['booking' => $booking->code]),
+                'success_redirect_url' => route('payment.success', ['ticket' => $ticket->code]),
+                'failure_redirect_url' => route('payment.failed',  ['ticket' => $ticket->code]),
                 'payment_methods'  => [
                     'BCA', 'BNI', 'BRI', 'MANDIRI', 'PERMATA', 'BSI',
                     'OVO', 'DANA', 'SHOPEEPAY', 'LINKAJA',
                     'ALFAMART', 'INDOMARET', 'QRIS',
                 ],
-                'invoice_duration' => config('sipetik.booking.expiry_minutes', 30) * 60,
-                'items'            => $this->buildItems($booking),
-                'fees'             => $booking->service_fee > 0
-                    ? [['type' => 'LAYANAN', 'value' => $booking->service_fee]]
+                'invoice_duration' => config('sipetik.ticket.expiry_minutes', 30) * 60,
+                'items'            => $this->buildItems($ticket),
+                'fees'             => $ticket->service_fee > 0
+                    ? [['type' => 'LAYANAN', 'value' => $ticket->service_fee]]
                     : [],
             ];
 
@@ -60,20 +60,20 @@ class XenditService implements PaymentGatewayInterface
                 success:              true,
                 gateway:              'xendit',
                 gatewayTransactionId: $data['id'],
-                gatewayOrderId:       $booking->code,
-                amount:               $booking->total_amount,
+                gatewayOrderId:       $ticket->code,
+                amount:               $ticket->total_amount,
                 paymentMethod:        'invoice',
                 vaNumber:             null,
                 paymentCode:          null,
                 redirectUrl:          $data['invoice_url'],
                 snapToken:            null,
                 qrString:             null,
-                expiresAt:            $data['expiry_date'] ?? $booking->expires_at->toIso8601String(),
+                expiresAt:            $data['expiry_date'] ?? $ticket->expires_at->toIso8601String(),
                 rawResponse:          $data,
             );
 
         } catch (\Throwable $e) {
-            Log::error('Xendit createCharge failed', ['booking' => $booking->code, 'error' => $e->getMessage()]);
+            Log::error('Xendit createCharge failed', ['ticket' => $ticket->code, 'error' => $e->getMessage()]);
             return PaymentResult::failed('xendit', $e->getMessage());
         }
     }
@@ -96,7 +96,7 @@ class XenditService implements PaymentGatewayInterface
 
         return new PaymentWebhookResult(
             success:              true,
-            bookingCode:          $externalId,
+            ticketCode:          $externalId,
             transactionStatus:    $transactionStatus,
             gatewayTransactionId: $id,
             amount:               $paidAmount,
@@ -113,10 +113,10 @@ class XenditService implements PaymentGatewayInterface
         return hash_equals($webhookToken, $incoming);
     }
 
-    private function buildItems(Booking $booking): array
+    private function buildItems(Ticket $ticket): array
     {
         $items = [];
-        foreach ($booking->passengers as $passenger) {
+        foreach ($ticket->passengers as $passenger) {
             $items[] = [
                 'name'     => "Kursi {$passenger->seat_number} - {$passenger->name}",
                 'quantity' => 1,

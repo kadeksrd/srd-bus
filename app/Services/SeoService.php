@@ -154,14 +154,14 @@ class SeoService
     }
 
     // ─────────────────────────────────────────────────────────────
-    // Booking Confirmation
+    // Ticket Confirmation
     // ─────────────────────────────────────────────────────────────
-    public function bookingConfirmation(string $bookingCode): array
+    public function ticketConfirmation(string $ticketCode): array
     {
         return $this->build(
-            title: "Booking {$bookingCode} Terkonfirmasi | {$this->siteName}",
-            description: "Pembayaran tiket bus berhasil. Booking {$bookingCode} terkonfirmasi.",
-            noindex: true, // Don't index individual booking pages
+            title: "Ticket {$ticketCode} Terkonfirmasi | {$this->siteName}",
+            description: "Pembayaran tiket bus berhasil. Ticket {$ticketCode} terkonfirmasi.",
+            noindex: true, // Don't index individual ticket pages
         );
     }
 

@@ -33,11 +33,8 @@ class BusResource extends Resource
             Forms\Components\Section::make('Data Armada')
                 ->schema([
                     Forms\Components\Grid::make(2)->schema([
-                        Forms\Components\Select::make('po_id')
-                            ->label('PO Bus')
-                            ->options(Po::active()->pluck('name', 'id'))
-                            ->required()
-                            ->searchable(),
+                        Forms\Components\Hidden::make('po_id')
+                            ->default(fn () => \App\Models\Po::first()?->id ?? 1),
 
                         Forms\Components\Select::make('bus_type_id')
                             ->label('Tipe Bus')
@@ -139,10 +136,7 @@ class BusResource extends Resource
                     ->square()
                     ->defaultImageUrl(asset('images/bus-placeholder.png')),
 
-                Tables\Columns\TextColumn::make('po.name')
-                    ->label('PO Bus')
-                    ->searchable()
-                    ->sortable(),
+
 
                 Tables\Columns\TextColumn::make('name')
                     ->label('Nama Armada')
@@ -181,9 +175,7 @@ class BusResource extends Resource
                     }),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('po_id')
-                    ->label('PO Bus')
-                    ->relationship('po', 'name'),
+
 
                 Tables\Filters\SelectFilter::make('status')
                     ->options([

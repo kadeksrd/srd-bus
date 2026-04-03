@@ -52,19 +52,14 @@ class Po extends Model
         return $this->hasMany(Schedule::class);
     }
 
-    public function boardingPoints(): HasMany
+    public function stops(): HasMany
     {
-        return $this->hasMany(BoardingPoint::class);
+        return $this->hasMany(Stop::class);
     }
 
-    public function dropPoints(): HasMany
+    public function tickets(): HasMany
     {
-        return $this->hasMany(DropPoint::class);
-    }
-
-    public function bookings(): HasMany
-    {
-        return $this->hasMany(Booking::class);
+        return $this->hasMany(Ticket::class);
     }
 
     public function reviews(): HasMany

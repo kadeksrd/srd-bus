@@ -2,15 +2,15 @@
 
 namespace App\Filament\Widgets;
 
-use App\Enums\BookingStatus;
-use App\Models\Booking;
+use App\Enums\TicketStatus;
+use App\Models\Ticket;
 use App\Helpers\Rupiah;
 use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Carbon;
 
-class BookingChartWidget extends ChartWidget
+class TicketChartWidget extends ChartWidget
 {
-    protected static ?string $heading      = 'Revenue & Booking (30 Hari Terakhir)';
+    protected static ?string $heading      = 'Revenue & Ticket (30 Hari Terakhir)';
     protected static ?int    $sort         = 2;
     protected int | string | array $columnSpan = 'full';
 
@@ -20,21 +20,21 @@ class BookingChartWidget extends ChartWidget
         $labels  = $days->map(fn ($d) => Carbon::parse($d)->locale('id')->translatedFormat('d M'));
 
         // Revenue per day
-        $revenueData = Booking::where('status', BookingStatus::Confirmed)
+        $revenueData = Ticket::where('status', TicketStatus::Confirmed)
             ->where('created_at', '>=', now()->subDays(30))
             ->selectRaw('DATE(created_at) as date, SUM(total_amount) as total')
             ->groupBy('date')
             ->pluck('total', 'date');
 
-        // Booking count per day
-        $bookingData = Booking::where('status', BookingStatus::Confirmed)
+        // Ticket count per day
+        $ticketData = Ticket::where('status', TicketStatus::Confirmed)
             ->where('created_at', '>=', now()->subDays(30))
             ->selectRaw('DATE(created_at) as date, COUNT(*) as count')
             ->groupBy('date')
             ->pluck('count', 'date');
 
         $revenues = $days->map(fn ($d) => (int) ($revenueData[$d] ?? 0));
-        $bookings = $days->map(fn ($d) => (int) ($bookingData[$d] ?? 0));
+        $tickets = $days->map(fn ($d) => (int) ($ticketData[$d] ?? 0));
 
         return [
             'datasets' => [
@@ -48,8 +48,8 @@ class BookingChartWidget extends ChartWidget
                     'yAxisID'         => 'y',
                 ],
                 [
-                    'label'           => 'Jumlah Booking',
-                    'data'            => $bookings->values()->toArray(),
+                    'label'           => 'Jumlah Ticket',
+                    'data'            => $tickets->values()->toArray(),
                     'borderColor'     => '#171d8f',
                     'backgroundColor' => 'rgba(23, 29, 143, 0.08)',
                     'fill'            => false,
@@ -89,7 +89,7 @@ class BookingChartWidget extends ChartWidget
                 'legend' => ['position' => 'top'],
                 'tooltip' => [
                     'callbacks' => [
-                        'label' => 'function(ctx){ if(ctx.datasetIndex===0) return " Rp " + ctx.raw.toLocaleString("id-ID"); return " " + ctx.raw + " booking"; }',
+                        'label' => 'function(ctx){ if(ctx.datasetIndex===0) return " Rp " + ctx.raw.toLocaleString("id-ID"); return " " + ctx.raw + " ticket"; }',
                     ],
                 ],
             ],

@@ -33,7 +33,7 @@ class SeatController extends Controller
 
         $seats = Seat::where('schedule_id', $schedule->id)
             ->where('travel_date', $date)
-            ->orderBy('floor')->orderBy('row')->orderBy('column')
+            ->orderBy('floor')->orderBy('row_number')->orderBy('column_label')
             ->get();
 
         $travelDate = Carbon::parse($date);
@@ -59,8 +59,8 @@ class SeatController extends Controller
             'travelDate'          => $date,
             'travelDateLabel'     => $travelDate->locale('id')->translatedFormat('l, d F Y'),
             'passengers'          => $passengers,
-            'serviceFee'          => config('sipetik.booking.service_fee'),
-            'serviceFeeFormatted' => Rupiah::format(config('sipetik.booking.service_fee')),
+            'serviceFee'          => config('sipetik.ticket.service_fee'),
+            'serviceFeeFormatted' => Rupiah::format(config('sipetik.ticket.service_fee')),
         ]);
     }
 
@@ -141,7 +141,7 @@ class SeatController extends Controller
 
         foreach ($seats as $seat) {
             $floor = $seat->floor;
-            $row   = $seat->row;
+            $row   = $seat->row_number;
             if (!isset($result[$floor]))      $result[$floor] = [];
             if (!isset($result[$floor][$row])) $result[$floor][$row] = [];
 
@@ -149,8 +149,8 @@ class SeatController extends Controller
                 'id'              => $seat->id,
                 'seat_number'     => $seat->seat_number,
                 'floor'           => $seat->floor,
-                'row'             => $seat->row,
-                'column'          => $seat->column,
+                'row'             => $seat->row_number,
+                'column'          => $seat->column_label,
                 'type'            => $seat->type,
                 'position'        => $seat->position,
                 'is_ladies'       => $seat->is_ladies,

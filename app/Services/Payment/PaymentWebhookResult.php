@@ -9,7 +9,7 @@ final class PaymentWebhookResult
 {
     public function __construct(
         public readonly bool    $success,
-        public readonly string  $bookingCode,
+        public readonly string  $ticketCode,
         public readonly string  $transactionStatus, // 'paid' | 'failed' | 'expired' | 'pending'
         public readonly string  $gatewayTransactionId,
         public readonly ?int    $amount,

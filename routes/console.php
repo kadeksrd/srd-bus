@@ -14,8 +14,8 @@ Artisan::command('inspire', function () {
 |--------------------------------------------------------------------------
 */
 
-// Expire unpaid bookings every 5 minutes
-Schedule::command('bookings:expire')
+// Expire unpaid tickets every 5 minutes
+Schedule::command('tickets:expire')
     ->everyFiveMinutes()
     ->withoutOverlapping()
     ->runInBackground();

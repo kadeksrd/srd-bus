@@ -147,7 +147,7 @@ class SeatLayoutService
                     'type'         => 'bed',
                     'position'     => $position,
                     'price'        => $basePrice,
-                    'booking_id'   => null,
+                    'ticket_id'   => null,
                     'held_until'   => null,
                 ];
             }
@@ -177,7 +177,7 @@ class SeatLayoutService
                     'type'         => 'seat',
                     'position'     => 'none',
                     'price'        => $basePrice,
-                    'booking_id'   => null,
+                    'ticket_id'   => null,
                     'held_until'   => null,
                 ];
             }
@@ -208,7 +208,7 @@ class SeatLayoutService
                     'type'         => 'bed',
                     'position'     => $position,
                     'price'        => $bedPrice,
-                    'booking_id'   => null,
+                    'ticket_id'   => null,
                     'held_until'   => null,
                 ];
             }
@@ -225,7 +225,7 @@ class SeatLayoutService
                     'type'         => 'seat',
                     'position'     => 'none',
                     'price'        => $basePrice,
-                    'booking_id'   => null,
+                    'ticket_id'   => null,
                     'held_until'   => null,
                 ];
             }
@@ -255,7 +255,7 @@ class SeatLayoutService
                     'type'         => 'bed',
                     'position'     => $pos,
                     'price'        => $bedPrice,
-                    'booking_id'   => null,
+                    'ticket_id'   => null,
                     'held_until'   => null,
                 ];
             }
@@ -269,7 +269,7 @@ class SeatLayoutService
                     'type'         => 'seat',
                     'position'     => 'none',
                     'price'        => $basePrice,
-                    'booking_id'   => null,
+                    'ticket_id'   => null,
                     'held_until'   => null,
                 ];
             }
@@ -307,7 +307,7 @@ class SeatLayoutService
                     'type'         => 'bed',
                     'position'     => $position,
                     'price'        => $bedPrice,
-                    'booking_id'   => null,
+                    'ticket_id'   => null,
                     'held_until'   => null,
                 ];
             }
@@ -324,7 +324,7 @@ class SeatLayoutService
                     'type'         => 'seat',
                     'position'     => 'none',
                     'price'        => $basePrice,
-                    'booking_id'   => null,
+                    'ticket_id'   => null,
                     'held_until'   => null,
                 ];
             }
@@ -341,7 +341,7 @@ class SeatLayoutService
                     'type'         => 'seat',
                     'position'     => 'none',
                     'price'        => $basePrice,
-                    'booking_id'   => null,
+                    'ticket_id'   => null,
                     'held_until'   => null,
                 ];
             }
@@ -380,14 +380,14 @@ class SeatLayoutService
     /**
      * Confirm seats as booked after payment
      */
-    public function confirmSeats(int $scheduleId, string $travelDate, array $seatNumbers, int $bookingId): void
+    public function confirmSeats(int $scheduleId, string $travelDate, array $seatNumbers, int $ticketId): void
     {
         Seat::where('schedule_id', $scheduleId)
             ->where('travel_date', $travelDate)
             ->whereIn('seat_number', $seatNumbers)
             ->update([
                 'status'     => 'booked',
-                'booking_id' => $bookingId,
+                'ticket_id' => $ticketId,
                 'held_until' => null,
             ]);
     }
@@ -402,7 +402,7 @@ class SeatLayoutService
             ->whereIn('seat_number', $seatNumbers)
             ->update([
                 'status'     => 'available',
-                'booking_id' => null,
+                'ticket_id' => null,
                 'held_until' => null,
             ]);
     }

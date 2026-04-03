@@ -3,12 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\CheckoutRequest;
-use App\Models\Booking;
-use App\Models\BoardingPoint;
-use App\Models\DropPoint;
+use App\Models\Ticket;
+use App\Models\Stop;
 use App\Models\Schedule;
 use App\Models\Seat;
-use App\Services\BookingService;
+use App\Services\TicketService;
 use App\Helpers\Rupiah;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
@@ -18,7 +17,7 @@ use Carbon\Carbon;
 
 class CheckoutController extends Controller
 {
-    public function __construct(private BookingService $bookingService) {}
+    public function __construct(private TicketService $ticketService) {}
 
     /**
      * Show the checkout page.
@@ -55,44 +54,34 @@ class CheckoutController extends Controller
             }
         }
 
-        // Boarding & drop points for this schedule
+        // Boarding points for this schedule
         $boardingPoints = $schedule->boardingPoints()
-            ->where('schedule_boarding_points.is_active', true)
-            ->orderByPivot('sort_order')
             ->get()
             ->map(fn ($bp) => [
                 'id'          => $bp->id,
                 'name'        => $bp->name,
                 'short_name'  => $bp->short_name,
                 'type'        => $bp->type,
-                'type_label'  => $bp->getTypeLabel(),
-                'pickup_time' => $bp->pivot->pickup_time
-                    ? substr($bp->pivot->pickup_time, 0, 5)
-                    : substr($schedule->departure_time, 0, 5),
+                'pickup_time' => substr($schedule->departure_time, 0, 5),
                 'address'     => $bp->address,
-                'phone'       => $bp->phone,
-                'whatsapp'    => $bp->whatsapp,
             ])->values()->toArray();
 
+        // Drop points for this schedule
         $dropPoints = $schedule->dropPoints()
-            ->where('schedule_drop_points.is_active', true)
-            ->orderByPivot('sort_order')
             ->get()
             ->map(fn ($dp) => [
                 'id'                => $dp->id,
                 'name'              => $dp->name,
                 'short_name'        => $dp->short_name,
                 'type'              => $dp->type,
-                'estimated_arrival' => $dp->pivot->estimated_arrival_time
-                    ? substr($dp->pivot->estimated_arrival_time, 0, 5)
-                    : substr($schedule->arrival_time, 0, 5),
-                'arrival_day_offset'=> $dp->pivot->arrival_day_offset ?? $schedule->arrival_day_offset,
+                'estimated_arrival' => substr($schedule->arrival_time, 0, 5),
+                'arrival_day_offset'=> $schedule->arrival_day_offset,
                 'address'           => $dp->address,
             ])->values()->toArray();
 
         // Price calculation
         $subtotal   = $seats->sum('price');
-        $serviceFee = config('sipetik.booking.service_fee', 5000);
+        $serviceFee = config('sipetik.ticket.service_fee', 5000);
 
         // Format seat details for display
         $seatDetails = $seats->map(fn ($s) => [
@@ -151,8 +140,8 @@ class CheckoutController extends Controller
             'contact.phone'     => ['required', 'string', 'max:20'],
             'contact.email'     => ['required', 'email', 'max:100'],
             'contact.whatsapp'  => ['nullable', 'string', 'max:20'],
-            'boarding_point_id' => ['required', 'exists:boarding_points,id'],
-            'drop_point_id'     => ['required', 'exists:drop_points,id'],
+            'boarding_point_id' => ['required', 'exists:stops,id'],
+            'drop_point_id'     => ['required', 'exists:stops,id'],
             'passengers'        => ['required', 'array', 'min:1', 'max:6'],
             'passengers.*.name'         => ['required', 'string', 'max:100'],
             'passengers.*.gender'       => ['required', 'in:male,female'],
@@ -166,7 +155,7 @@ class CheckoutController extends Controller
         $schedule = Schedule::where('slug', $request->schedule_slug)->firstOrFail();
 
         try {
-            $booking = $this->bookingService->createFromCheckout(
+            $ticket = $this->ticketService->createFromCheckout(
                 schedule:        $schedule,
                 travelDate:      $request->travel_date,
                 contactData:     $request->contact,
@@ -176,7 +165,7 @@ class CheckoutController extends Controller
                 promoCode:       $request->promo_code,
             );
 
-            return redirect()->route('payment.show', ['booking' => $booking->code]);
+            return redirect()->route('payment.show', ['ticket' => $ticket->code]);
 
         } catch (\Exception $e) {
             return back()->withErrors(['checkout' => $e->getMessage()])->withInput();

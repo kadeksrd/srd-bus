@@ -2,7 +2,7 @@
 
 namespace App\Services\Payment;
 
-use App\Models\Booking;
+use App\Models\Ticket;
 use Midtrans\Config;
 use Midtrans\Snap;
 use Midtrans\Notification;
@@ -24,31 +24,31 @@ class MidtransService implements PaymentGatewayInterface
         return 'midtrans';
     }
 
-    public function createCharge(Booking $booking): PaymentResult
+    public function createCharge(Ticket $ticket): PaymentResult
     {
         try {
-            $booking->load(['passengers', 'boardingPoint', 'schedule.route']);
+            $ticket->load(['passengers', 'stop', 'schedule.route']);
 
             $params = [
                 'transaction_details' => [
-                    'order_id'     => $booking->code,
-                    'gross_amount' => $booking->total_amount,
+                    'order_id'     => $ticket->code,
+                    'gross_amount' => $ticket->total_amount,
                 ],
-                'item_details' => $this->buildItemDetails($booking),
+                'item_details' => $this->buildItemDetails($ticket),
                 'customer_details' => [
-                    'first_name' => $booking->contact_name,
-                    'email'      => $booking->contact_email,
-                    'phone'      => $booking->contact_phone,
+                    'first_name' => $ticket->contact_name,
+                    'email'      => $ticket->contact_email,
+                    'phone'      => $ticket->contact_phone,
                 ],
                 'callbacks' => [
-                    'finish'  => route('payment.success', ['booking' => $booking->code]),
-                    'error'   => route('payment.failed',  ['booking' => $booking->code]),
-                    'pending' => route('payment.show',    ['booking' => $booking->code]),
+                    'finish'  => route('payment.success', ['ticket' => $ticket->code]),
+                    'error'   => route('payment.failed',  ['ticket' => $ticket->code]),
+                    'pending' => route('payment.show',    ['ticket' => $ticket->code]),
                 ],
                 'expiry' => [
                     'start_time' => now()->format('Y-m-d H:i:s O'),
                     'unit'       => 'minutes',
-                    'duration'   => config('sipetik.booking.expiry_minutes', 30),
+                    'duration'   => config('sipetik.ticket.expiry_minutes', 30),
                 ],
                 // Enabled payment channels for Indonesian users
                 'enabled_payments' => [
@@ -65,21 +65,21 @@ class MidtransService implements PaymentGatewayInterface
                 success:              true,
                 gateway:              'midtrans',
                 gatewayTransactionId: $snapToken,
-                gatewayOrderId:       $booking->code,
-                amount:               $booking->total_amount,
+                gatewayOrderId:       $ticket->code,
+                amount:               $ticket->total_amount,
                 paymentMethod:        'snap',
                 vaNumber:             null,
                 paymentCode:          null,
                 redirectUrl:          $snapUrl,
                 snapToken:            $snapToken,
                 qrString:             null,
-                expiresAt:            $booking->expires_at->toIso8601String(),
+                expiresAt:            $ticket->expires_at->toIso8601String(),
                 rawResponse:          ['snap_token' => $snapToken],
             );
 
         } catch (\Throwable $e) {
             Log::error('Midtrans createCharge failed', [
-                'booking' => $booking->code,
+                'ticket' => $ticket->code,
                 'error'   => $e->getMessage(),
             ]);
             return PaymentResult::failed('midtrans', $e->getMessage());
@@ -111,7 +111,7 @@ class MidtransService implements PaymentGatewayInterface
 
             return new PaymentWebhookResult(
                 success:              true,
-                bookingCode:          $orderId,
+                ticketCode:          $orderId,
                 transactionStatus:    $transactionStatus,
                 gatewayTransactionId: $transactionId,
                 amount:               $grossAmount,
@@ -124,7 +124,7 @@ class MidtransService implements PaymentGatewayInterface
             Log::error('Midtrans webhook processing failed', ['error' => $e->getMessage()]);
             return new PaymentWebhookResult(
                 success:              false,
-                bookingCode:          '',
+                ticketCode:          '',
                 transactionStatus:    'failed',
                 gatewayTransactionId: '',
                 amount:               null,
@@ -151,13 +151,13 @@ class MidtransService implements PaymentGatewayInterface
 
     // ─── Helpers ──────────────────────────────────────────────
 
-    private function buildItemDetails(Booking $booking): array
+    private function buildItemDetails(Ticket $ticket): array
     {
         $items = [];
         $poName = config('sipetik.po.name');
 
         // Each passenger = one item
-        foreach ($booking->passengers as $idx => $passenger) {
+        foreach ($ticket->passengers as $idx => $passenger) {
             $items[] = [
                 'id'       => "SEAT-{$passenger->seat_number}",
                 'price'    => $passenger->seat_price,
@@ -167,22 +167,22 @@ class MidtransService implements PaymentGatewayInterface
         }
 
         // Service fee
-        if ($booking->service_fee > 0) {
+        if ($ticket->service_fee > 0) {
             $items[] = [
                 'id'       => 'SERVICE_FEE',
-                'price'    => $booking->service_fee,
+                'price'    => $ticket->service_fee,
                 'quantity' => 1,
                 'name'     => 'Biaya Layanan',
             ];
         }
 
         // Discount
-        if ($booking->discount > 0) {
+        if ($ticket->discount > 0) {
             $items[] = [
                 'id'       => 'DISCOUNT',
-                'price'    => -$booking->discount,
+                'price'    => -$ticket->discount,
                 'quantity' => 1,
-                'name'     => "Diskon Promo {$booking->promo_code}",
+                'name'     => "Diskon Promo {$ticket->promo_code}",
             ];
         }
 

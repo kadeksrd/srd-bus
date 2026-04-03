@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Payment extends Model
 {
     protected $fillable = [
-        'booking_id', 'gateway', 'payment_method',
+        'ticket_id', 'gateway', 'payment_method',
         'gateway_transaction_id', 'gateway_order_id',
         'va_number', 'payment_code',
         'amount', 'currency', 'status',
@@ -27,7 +27,7 @@ class Payment extends Model
         'expires_at'       => 'datetime',
     ];
 
-    public function booking(): BelongsTo { return $this->belongsTo(Booking::class); }
+    public function ticket(): BelongsTo { return $this->belongsTo(Ticket::class); }
 
     public function getFormattedAmountAttribute(): string
     {

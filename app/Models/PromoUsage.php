@@ -15,7 +15,7 @@ class PromoUsage extends Model
     protected $fillable = [
         'promo_id',
         'user_id',
-        'booking_id',
+        'ticket_id',
         'discount_applied',
     ];
  
@@ -36,10 +36,10 @@ class PromoUsage extends Model
     }
  
     /**
-     * Get the booking that owns the usage.
+     * Get the ticket that owns the usage.
      */
-    public function booking(): BelongsTo
+    public function ticket(): BelongsTo
     {
-        return $this->belongsTo(Booking::class);
+        return $this->belongsTo(Ticket::class);
     }
 }

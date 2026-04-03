@@ -1,7 +1,7 @@
 <template>
   <AppLayout>
     <Head>
-      <title>Pembayaran {{ booking.code }} | {{ poName }}</title>
+      <title>Pembayaran {{ ticket.code }} | {{ poName }}</title>
     </Head>
 
     <!-- Steps -->
@@ -30,28 +30,28 @@
         <!-- ══ LEFT: Payment Widget ═══════════════════════════ -->
         <div class="space-y-5">
 
-          <!-- Booking identity strip -->
+          <!-- Ticket identity strip -->
           <div class="bg-white rounded-2xl border border-gray-100 shadow-card p-5">
             <div class="flex items-center justify-between flex-wrap gap-3">
               <div>
                 <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
-                  Kode Booking
+                  Kode Ticket
                 </div>
                 <div class="font-display text-2xl font-bold text-navy-900 tracking-wider">
-                  {{ booking.code }}
+                  {{ ticket.code }}
                 </div>
               </div>
               <div class="text-right">
                 <div class="text-xs text-gray-500 mb-1">Total Pembayaran</div>
                 <div class="font-display text-2xl font-bold text-primary-600">
-                  {{ booking.total_formatted }}
+                  {{ ticket.total_formatted }}
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Countdown -->
-          <div v-if="countdown > 0 && booking.status === 'pending'"
+          <div v-if="countdown > 0 && ticket.status === 'pending'"
             class="flex items-center gap-4 bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
             <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center flex-shrink-0">
               <svg class="w-6 h-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -189,7 +189,7 @@
               <div class="font-bold text-sm">Butuh bantuan pembayaran?</div>
               <div class="text-white/60 text-xs mt-0.5">CS kami siap 07:00 – 22:00 WIB</div>
             </div>
-            <a :href="`https://wa.me/${poWhatsapp}?text=Halo, saya butuh bantuan untuk booking ${booking.code}`"
+            <a :href="`https://wa.me/${poWhatsapp}?text=Halo, saya butuh bantuan untuk ticket ${ticket.code}`"
               target="_blank"
               class="flex items-center gap-2 bg-green-500 hover:bg-green-600
                      text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-colors flex-shrink-0">
@@ -218,11 +218,11 @@
               </div>
               <div class="flex justify-between">
                 <span class="text-gray-500">Tanggal</span>
-                <span class="font-semibold">{{ booking.travel_date_label }}</span>
+                <span class="font-semibold">{{ ticket.travel_date_label }}</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-gray-500">Berangkat</span>
-                <span class="font-display font-bold text-navy-900">{{ booking.departure_time }}</span>
+                <span class="font-display font-bold text-navy-900">{{ ticket.departure_time }}</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-gray-500">Armada</span>
@@ -242,7 +242,7 @@
           <!-- Passengers -->
           <div class="bg-white rounded-2xl border border-gray-100 shadow-card p-5">
             <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">
-              Penumpang ({{ booking.passenger_count }})
+              Penumpang ({{ ticket.passenger_count }})
             </div>
             <div class="space-y-2">
               <div v-for="(p, i) in passengers" :key="i"
@@ -265,26 +265,26 @@
             </div>
             <div class="space-y-2 text-sm">
               <div class="flex justify-between text-gray-600">
-                <span>Subtotal ({{ booking.passenger_count }} kursi)</span>
+                <span>Subtotal ({{ ticket.passenger_count }} kursi)</span>
                 <span class="font-semibold text-gray-900">
-                  {{ formatRupiah(booking.subtotal) }}
+                  {{ formatRupiah(ticket.subtotal) }}
                 </span>
               </div>
               <div class="flex justify-between text-gray-600">
                 <span>Biaya layanan</span>
                 <span class="font-semibold text-gray-900">
-                  {{ booking.service_fee_formatted }}
+                  {{ ticket.service_fee_formatted }}
                 </span>
               </div>
-              <div v-if="booking.discount > 0"
+              <div v-if="ticket.discount > 0"
                 class="flex justify-between text-green-700">
                 <span>Diskon Promo</span>
-                <span class="font-semibold">-{{ formatRupiah(booking.discount) }}</span>
+                <span class="font-semibold">-{{ formatRupiah(ticket.discount) }}</span>
               </div>
               <div class="pt-2 border-t border-dashed border-gray-200 flex justify-between">
                 <span class="font-bold text-gray-900">Total</span>
                 <span class="font-display text-xl font-bold text-primary-600">
-                  {{ booking.total_formatted }}
+                  {{ ticket.total_formatted }}
                 </span>
               </div>
             </div>
@@ -304,7 +304,7 @@ import axios from 'axios'
 import AppLayout from '@/Layouts/AppLayout.vue'
 
 const props = defineProps({
-  booking:          { type: Object, required: true },
+  ticket:          { type: Object, required: true },
   schedule:         { type: Object, required: true },
   boardingPoint:    { type: Object, required: true },
   dropPoint:        { type: Object, required: true },
@@ -325,7 +325,7 @@ const errorMessage  = ref('')
 
 // ─── Countdown ────────────────────────────────────────────
 
-const expiresAt = new Date(props.booking.expires_at)
+const expiresAt = new Date(props.ticket.expires_at)
 const countdown = ref(Math.max(0, Math.floor((expiresAt - Date.now()) / 1000)))
 
 const countdownLabel = computed(() => {
@@ -397,7 +397,7 @@ const initMidtransPayment = async () => {
   errorMessage.value = ''
 
   try {
-    const { data } = await axios.post(`/pembayaran/${props.booking.code}/proses`)
+    const { data } = await axios.post(`/pembayaran/${props.ticket.code}/proses`)
 
     if (!data.success) {
       errorMessage.value = data.message
@@ -406,7 +406,7 @@ const initMidtransPayment = async () => {
 
     if (data.snap_token) {
       window.snap.pay(data.snap_token, {
-        onSuccess: () => router.visit(`/pembayaran/sukses/${props.booking.code}`),
+        onSuccess: () => router.visit(`/pembayaran/sukses/${props.ticket.code}`),
         onPending: () => router.reload(),
         onError:   (result) => { errorMessage.value = 'Pembayaran gagal: ' + (result?.status_message ?? 'Coba lagi') },
         onClose:   () => { isProcessing.value = false },
@@ -427,7 +427,7 @@ const initiateRedirectPayment = async () => {
   errorMessage.value = ''
 
   try {
-    const { data } = await axios.post(`/pembayaran/${props.booking.code}/proses`)
+    const { data } = await axios.post(`/pembayaran/${props.ticket.code}/proses`)
 
     if (!data.success) {
       errorMessage.value = data.message

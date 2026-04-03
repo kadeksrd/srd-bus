@@ -41,20 +41,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Booking
+    | Ticket
     |--------------------------------------------------------------------------
     */
-    'booking' => [
-        // Berapa menit booking kadaluarsa sebelum pembayaran
+    'ticket' => [
+        // Berapa menit ticket kadaluarsa sebelum pembayaran
         'expiry_minutes'   => env('SIPETIK_BOOKING_EXPIRY_MINUTES', 30),
 
-        // Maksimum penumpang dalam satu booking
+        // Maksimum penumpang dalam satu ticket
         'max_passengers'   => env('SIPETIK_MAX_PASSENGERS', 6),
 
         // Biaya layanan per tiket (Rupiah)
         'service_fee'      => env('SIPETIK_SERVICE_FEE', 5000),
 
-        // Kode prefix nomor booking (ikut kode PO)
+        // Kode prefix nomor ticket (ikut kode PO)
         'code_prefix'      => env('PO_CODE', 'SRD'),
     ],
 

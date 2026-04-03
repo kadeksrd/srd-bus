@@ -44,19 +44,13 @@ class ScheduleResource extends Resource
             Forms\Components\Section::make('Informasi Jadwal')
                 ->schema([
                     Forms\Components\Grid::make(2)->schema([
-                        Forms\Components\Select::make('po_id')
-                            ->label('PO Bus')
-                            ->options(Po::active()->pluck('name', 'id'))
-                            ->required()
-                            ->searchable()
-                            ->reactive()
-                            ->afterStateUpdated(fn (Forms\Set $set) => $set('bus_id', null)),
+                        Forms\Components\Hidden::make('po_id')
+                            ->default(fn () => \App\Models\Po::first()?->id ?? 1),
 
                         Forms\Components\Select::make('route_id')
                             ->label('Rute')
                             ->options(fn (Forms\Get $get) =>
                                 Route::with(['originCity', 'destinationCity'])
-                                    ->when($get('po_id'), fn ($q, $id) => $q->where('po_id', $id))
                                     ->active()
                                     ->get()
                                     ->mapWithKeys(fn ($r) => [
@@ -72,7 +66,7 @@ class ScheduleResource extends Resource
                             ->label('Armada Bus')
                             ->options(fn (Forms\Get $get) =>
                                 Bus::active()
-                                    ->when($get('po_id'), fn ($q, $id) => $q->where('po_id', $id))
+                                    ->active()
                                     ->with('busType')
                                     ->get()
                                     ->mapWithKeys(fn ($b) => [
@@ -93,6 +87,11 @@ class ScheduleResource extends Resource
                             ->label('Kode Jadwal PO')
                             ->placeholder('HRY-JKT-SMG-2000')
                             ->helperText('Kode internal dari PO (opsional)'),
+                            
+                        Forms\Components\TextInput::make('driver_name')
+                            ->label('Nama Supir')
+                            ->placeholder('Budi Santoso')
+                            ->helperText('Nama supir yang bertugas'),
                     ]),
 
                     Forms\Components\TextInput::make('slug')
@@ -163,14 +162,14 @@ class ScheduleResource extends Resource
             Forms\Components\Section::make('Titik Naik & Turun')
                 ->description('Atur boarding dan drop point yang tersedia untuk jadwal ini')
                 ->schema([
-                    Forms\Components\Repeater::make('boardingPointsData')
+                    Forms\Components\Repeater::make('boardingStops')
                         ->label('Titik Naik (Boarding Points)')
                         ->schema([
                             Forms\Components\Grid::make(3)->schema([
                                 Forms\Components\Select::make('boarding_point_id')
                                     ->label('Titik Naik')
                                     ->options(fn (Forms\Get $get) =>
-                                        \App\Models\BoardingPoint::active()
+                                        \App\Models\Stop::active()
                                             ->pluck('name', 'id')
                                     )
                                     ->required()
@@ -192,13 +191,13 @@ class ScheduleResource extends Resource
                         ->collapsible()
                         ->columnSpanFull(),
 
-                    Forms\Components\Repeater::make('dropPointsData')
+                    Forms\Components\Repeater::make('dropoffStops')
                         ->label('Titik Turun (Drop Points)')
                         ->schema([
                             Forms\Components\Grid::make(4)->schema([
                                 Forms\Components\Select::make('drop_point_id')
                                     ->label('Titik Turun')
-                                    ->options(\App\Models\DropPoint::active()->pluck('name', 'id'))
+                                    ->options(\App\Models\Stop::active()->pluck('name', 'id'))
                                     ->required()
                                     ->searchable(),
 
@@ -263,11 +262,7 @@ class ScheduleResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('po.name')
-                    ->label('PO Bus')
-                    ->searchable()
-                    ->sortable()
-                    ->weight('bold'),
+
 
                 Tables\Columns\TextColumn::make('route.originCity.name')
                     ->label('Asal')
@@ -282,6 +277,11 @@ class ScheduleResource extends Resource
                     ->formatStateUsing(fn ($state) => substr($state, 0, 5))
                     ->badge()
                     ->color('success'),
+                    
+                Tables\Columns\TextColumn::make('driver_name')
+                    ->label('Supir')
+                    ->searchable()
+                    ->placeholder('-'),
 
                 Tables\Columns\TextColumn::make('arrival_time')
                     ->label('Tiba')
@@ -309,9 +309,7 @@ class ScheduleResource extends Resource
                     ->label('Aktif'),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('po_id')
-                    ->label('PO Bus')
-                    ->relationship('po', 'name'),
+
 
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Status'),

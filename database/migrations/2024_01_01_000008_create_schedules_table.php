@@ -11,7 +11,7 @@ return new class extends Migration
         /**
          * JADWAL BUS (Schedules)
          *
-         * Ini adalah inti dari sistem booking.
+         * Ini adalah inti dari sistem ticket.
          * Jadwal = 1 keberangkatan bus pada waktu tertentu.
          *
          * Contoh:
@@ -69,49 +69,10 @@ return new class extends Migration
             $table->index('departure_time');
         });
 
-        /**
-         * TITIK NAIK PER JADWAL
-         * Setiap jadwal punya titik naik berbeda beserta jam naik-nya
-         */
-        Schema::create('schedule_boarding_points', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('schedule_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('boarding_point_id')->constrained()->cascadeOnDelete();
-
-            // Jam penumpang dijemput di titik ini
-            $table->time('pickup_time');
-
-            // Urutan titik naik (Pool dulu, lalu agen-agen)
-            $table->unsignedTinyInteger('sort_order')->default(0);
-
-            $table->boolean('is_active')->default(true);
-
-            $table->unique(['schedule_id', 'boarding_point_id']);
-        });
-
-        /**
-         * TITIK TURUN PER JADWAL
-         */
-        Schema::create('schedule_drop_points', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('schedule_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('drop_point_id')->constrained()->cascadeOnDelete();
-
-            // Estimasi jam tiba di drop point ini
-            $table->time('estimated_arrival_time');
-            $table->unsignedTinyInteger('arrival_day_offset')->default(0);
-
-            $table->unsignedTinyInteger('sort_order')->default(0);
-            $table->boolean('is_active')->default(true);
-
-            $table->unique(['schedule_id', 'drop_point_id']);
-        });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('schedule_drop_points');
-        Schema::dropIfExists('schedule_boarding_points');
         Schema::dropIfExists('schedules');
     }
 };

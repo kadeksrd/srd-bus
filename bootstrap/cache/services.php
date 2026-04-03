@@ -48,7 +48,8 @@
     44 => 'RyanChandler\\BladeCaptureDirective\\BladeCaptureDirectiveServiceProvider',
     45 => 'Tighten\\Ziggy\\ZiggyServiceProvider',
     46 => 'App\\Providers\\AppServiceProvider',
-    47 => 'App\\Providers\\PaymentServiceProvider',
+    47 => 'App\\Providers\\Filament\\AdminPanelProvider',
+    48 => 'App\\Providers\\PaymentServiceProvider',
   ),
   'eager' => 
   array (
@@ -83,7 +84,8 @@
     28 => 'RyanChandler\\BladeCaptureDirective\\BladeCaptureDirectiveServiceProvider',
     29 => 'Tighten\\Ziggy\\ZiggyServiceProvider',
     30 => 'App\\Providers\\AppServiceProvider',
-    31 => 'App\\Providers\\PaymentServiceProvider',
+    31 => 'App\\Providers\\Filament\\AdminPanelProvider',
+    32 => 'App\\Providers\\PaymentServiceProvider',
   ),
   'deferred' => 
   array (

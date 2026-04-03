@@ -19,7 +19,7 @@ return new class extends Migration
          * tapi kursi di tanggal A belum tentu sama statusnya
          * dengan tanggal B.
          *
-         * Kursi ini di-generate otomatis saat ada booking query
+         * Kursi ini di-generate otomatis saat ada ticket query
          * (lazy generation) atau pre-generated untuk tanggal
          * yang akan datang.
          */

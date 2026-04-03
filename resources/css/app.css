@@ -3,15 +3,16 @@
 @tailwind utilities;
 
 /* ============================================================
-   SIPETIK GLOBAL STYLES
+   SRD BUS — GLOBAL DESIGN SYSTEM
+   Premium AKAP Bus Ticketing UI
    ============================================================ */
 
 @layer base {
     :root {
-        --color-primary: #e51919;
+        --color-primary:   #e51919;
         --color-secondary: #171d8f;
-        --color-accent: #FFB800;
-        --font-sans: 'Plus Jakarta Sans', sans-serif;
+        --color-accent:    #FFB800;
+        --font-sans:    'Plus Jakarta Sans', sans-serif;
         --font-display: 'Sora', sans-serif;
     }
 
@@ -21,9 +22,8 @@
         -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Indonesian typography — comfortable for Bahasa Indonesia */
     body {
-        @apply text-gray-800 bg-surface-light;
+        @apply text-gray-800 bg-[#F4F6F9];
         font-feature-settings: "kern" 1, "liga" 1;
         text-rendering: optimizeLegibility;
     }
@@ -41,12 +41,15 @@
                font-semibold text-sm transition-all duration-200
                focus:outline-none focus-visible:ring-2
                focus-visible:ring-offset-2 disabled:opacity-50
-               disabled:cursor-not-allowed;
+               disabled:cursor-not-allowed select-none;
     }
 
     .btn-primary {
-        @apply btn bg-primary-600 text-white hover:bg-primary-700
-               focus-visible:ring-primary-500 shadow-primary
+        @apply btn bg-primary-600 text-white
+               hover:bg-primary-700
+               focus-visible:ring-primary-500
+               shadow-primary hover:shadow-lg
+               hover:-translate-y-0.5 active:translate-y-0
                px-6 py-3 rounded-xl;
     }
 
@@ -80,10 +83,10 @@
 
     /* ─── Form inputs ─────────────────────────────────────── */
     .input {
-        @apply block w-full rounded-xl border border-gray-300 bg-white
+        @apply block w-full rounded-xl border border-gray-200 bg-white
                px-4 py-3 text-sm text-gray-900 placeholder-gray-400
                transition duration-150
-               focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20
+               focus:border-primary-400 focus:ring-2 focus:ring-primary-500/20
                focus:outline-none;
     }
 
@@ -104,7 +107,7 @@
     .badge-error   { @apply badge bg-red-100 text-red-700; }
     .badge-navy    { @apply badge bg-navy-100 text-navy-800; }
 
-    /* ─── Seat (used in Seat Selection) ───────────────────── */
+    /* ─── Seat grid styles ────────────────────────────────── */
     .seat {
         @apply relative flex items-center justify-center
                w-10 h-10 rounded-lg text-xs font-bold
@@ -115,7 +118,7 @@
     .seat-available {
         @apply seat bg-white border-2 border-gray-300 text-gray-600
                hover:border-primary-500 hover:bg-primary-50
-               hover:text-primary-700;
+               hover:text-primary-700 hover:shadow-sm;
     }
 
     .seat-selected {
@@ -124,18 +127,23 @@
     }
 
     .seat-booked {
-        @apply seat bg-gray-200 border-2 border-gray-300
-               text-gray-400 cursor-not-allowed;
+        @apply seat bg-gray-100 border-2 border-gray-200
+               text-gray-300 cursor-not-allowed;
+    }
+
+    .seat-held {
+        @apply seat bg-amber-50 border-2 border-amber-300
+               text-amber-600 cursor-not-allowed;
     }
 
     .seat-ladies {
-        @apply seat bg-pink-100 border-2 border-pink-300 text-pink-700
-               hover:border-pink-500;
+        @apply seat bg-pink-50 border-2 border-pink-300 text-pink-700
+               hover:border-pink-500 hover:bg-pink-100;
     }
 
     /* ─── Price display ───────────────────────────────────── */
     .price {
-        @apply font-bold text-primary-600;
+        @apply font-black text-primary-600 font-display tabular-nums;
     }
 
     .price-strike {
@@ -150,18 +158,37 @@
     .section-subtitle {
         @apply text-gray-500 text-sm mt-1;
     }
+
+    /* ─── Ticket-style card ───────────────────────────────── */
+    .ticket-card {
+        @apply relative bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-card;
+    }
+
+    .ticket-card::before {
+        content: '';
+        @apply absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-primary-500 to-primary-700;
+    }
+
+    /* ─── Step indicator ──────────────────────────────────── */
+    .step-line {
+        @apply flex-1 h-px bg-gray-200 max-w-[48px];
+    }
+
+    .step-dot-done   { @apply w-7 h-7 rounded-full bg-green-500 text-white; }
+    .step-dot-active { @apply w-7 h-7 rounded-full bg-primary-600 text-white ring-4 ring-primary-100; }
+    .step-dot-todo   { @apply w-7 h-7 rounded-full bg-gray-200 text-gray-400; }
 }
 
 @layer utilities {
     /* Rupiah number display */
-    .rupiah { @apply font-bold tabular-nums; }
+    .rupiah { @apply font-black tabular-nums; }
 
-    /* Indonesian flag color accent */
+    /* Indonesian flag gradient */
     .merah-putih {
         background: linear-gradient(to bottom, #CE1126 50%, #FFFFFF 50%);
     }
 
-    /* Smooth skeleton loading */
+    /* Skeleton shimmer */
     .skeleton {
         @apply bg-gray-200 animate-pulse rounded;
     }
@@ -172,5 +199,14 @@
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
+    }
+
+    /* Glass effect surface */
+    .glass {
+        @apply bg-white/80 backdrop-blur-md border border-white/30;
+    }
+
+    .glass-dark {
+        @apply bg-navy-900/80 backdrop-blur-md border border-white/10;
     }
 }
