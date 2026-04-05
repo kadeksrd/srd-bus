@@ -58,12 +58,12 @@ class Ticket extends Model
 
     public function originStop(): BelongsTo
     {
-        return $this->belongsTo(Stop::class, 'origin_stop_id');
+        return $this->belongsTo(Stop::class, 'boarding_point_id');
     }
 
     public function destinationStop(): BelongsTo
     {
-        return $this->belongsTo(Stop::class, 'destination_stop_id');
+        return $this->belongsTo(Stop::class, 'drop_point_id');
     }
 
     public function agent(): BelongsTo
@@ -149,7 +149,7 @@ class Ticket extends Model
         $this->update(['status' => TicketStatus::Confirmed]);
 
         // Update kursi menjadi booked
-        ScheduleSeat::where('schedule_id', $this->schedule_id)
+        Seat::where('schedule_id', $this->schedule_id)
             ->where('travel_date', $this->travel_date)
             ->whereIn('seat_number', $this->seat_numbers)
             ->update(['status' => 'booked']);
@@ -163,16 +163,15 @@ class Ticket extends Model
         ]);
 
         // Bebaskan kursi
-        ScheduleSeat::where('schedule_id', $this->schedule_id)
+        Seat::where('schedule_id', $this->schedule_id)
             ->where('travel_date', $this->travel_date)
             ->whereIn('seat_number', $this->seat_numbers)
-            ->update(['status' => 'available']);
-
-        // Hapus seat holds
-        SeatHold::whereIn('seat_number', $this->seat_numbers)
-            ->where('schedule_id', $this->schedule_id)
-            ->where('travel_date', $this->travel_date)
-            ->delete();
+            ->update([
+                'status' => 'available',
+                'held_by_user_id' => null,
+                'held_by_session' => null,
+                'held_until' => null,
+            ]);
     }
 
     public function markAsExpired(): void

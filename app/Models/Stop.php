@@ -12,7 +12,7 @@ class Stop extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'slug', 'city_id', 'type', 'address', 'phone', 'latitude', 'longitude', 'is_active'
+        'name', 'slug', 'city_id', 'type', 'short_name', 'address', 'kecamatan', 'kabupaten_kota', 'provinsi', 'phone', 'latitude', 'longitude', 'is_active', 'sort_order'
     ];
 
     public function city(): BelongsTo

@@ -64,7 +64,7 @@ class SeatGeneratorService
     private function buildExecutive(Schedule $s, string $date, int $price): Collection
     {
         $seats = collect();
-        $rows  = 12; // 12 baris × 4 kursi = 48 kursi
+        $rows  = $s->bus->busType->rows ?? 12;
 
         for ($row = 1; $row <= $rows; $row++) {
             foreach (['A', 'B', 'C', 'D'] as $col) {
@@ -88,7 +88,7 @@ class SeatGeneratorService
     private function buildEconomy(Schedule $s, string $date, int $price): Collection
     {
         $seats = collect();
-        $rows  = 14;
+        $rows  = $s->bus->busType->rows ?? 14;
 
         for ($row = 1; $row <= $rows; $row++) {
             foreach (['A', 'B', 'C', 'D', 'E'] as $col) {
@@ -105,7 +105,7 @@ class SeatGeneratorService
     private function buildSleeper(Schedule $s, string $date, int $price): Collection
     {
         $seats = collect();
-        $rows  = 9; // 9 baris × 4 bed = 36 bed
+        $rows  = $s->bus->busType->rows ?? 9;
 
         $upperPrice = (int) ($price * 1.1); // Upper sedikit lebih mahal
         $lowerPrice = $price;
@@ -124,13 +124,14 @@ class SeatGeneratorService
     }
 
     // ─────────────────────────────────────────────────────────────
-    // SUITE COMBI: 4 baris depan = sleeper, 8 baris belakang = executive
+    // SUITE COMBI: 4 baris depan = sleeper, sisanya executive
     // ─────────────────────────────────────────────────────────────
     private function buildSuiteCombi(Schedule $s, string $date, int $price): Collection
     {
-        $seats      = collect();
-        $sleeperRows = 4;
-        $execRows    = 8;
+        $seats       = collect();
+        $totalRows   = $s->bus->busType->rows ?? 12;
+        $sleeperRows = min(4, max(1, floor($totalRows / 3)));
+        $execRows    = $totalRows - $sleeperRows;
         $sleeperPrice = (int) ($price * 1.2);
 
         // Bagian depan: sleeper
@@ -142,7 +143,7 @@ class SeatGeneratorService
         }
 
         // Bagian belakang: executive 2-2
-        for ($row = $sleeperRows + 1; $row <= $sleeperRows + $execRows; $row++) {
+        for ($row = $sleeperRows + 1; $row <= $totalRows; $row++) {
             foreach (['A', 'B', 'C', 'D'] as $col) {
                 $seats->push($this->makeSeat($s, $date, 1, $row, $col, 'seat', 'none', $price));
             }
@@ -156,7 +157,7 @@ class SeatGeneratorService
     private function buildFamily(Schedule $s, string $date, int $price): Collection
     {
         $seats = collect();
-        $rows  = 10;
+        $rows  = $s->bus->busType->rows ?? 10;
         $sleeperPrice = (int) ($price * 1.15);
 
         for ($row = 1; $row <= $rows; $row++) {
@@ -172,34 +173,29 @@ class SeatGeneratorService
 
     // ─────────────────────────────────────────────────────────────
     // DOUBLE DECKER
-    // Lantai 1: 2 baris sleeper (depan) + 12 baris executive (belakang)
-    // Lantai 2: 14 baris full executive
+    // Sesuai layout 2 sleeper + 12 seat jumbo di lantai 1, dan 32 seat di lantai 2.
     // ─────────────────────────────────────────────────────────────
     private function buildDoubleDecker(Schedule $s, string $date, int $price): Collection
     {
         $seats = collect();
         $sleeperPrice = (int) ($price * 1.3);
-        $upperFloorPrice = (int) ($price * 1.15); // Lantai atas sedikit lebih mahal (view)
+        $upperFloorPrice = (int) ($price * 1.15);
 
         // ── LANTAI 1 ──────────────────────────────────────────
-        // Baris 1-2: Sleeper (4 bed per baris)
-        for ($row = 1; $row <= 2; $row++) {
-            $seats->push($this->makeSeat($s, $date, 1, $row, 'AL', 'bed', 'upper', $sleeperPrice));
-            $seats->push($this->makeSeat($s, $date, 1, $row, 'BL', 'bed', 'lower', $sleeperPrice));
-            $seats->push($this->makeSeat($s, $date, 1, $row, 'AR', 'bed', 'upper', $sleeperPrice));
-            $seats->push($this->makeSeat($s, $date, 1, $row, 'BR', 'bed', 'lower', $sleeperPrice));
-        }
+        // Baris 1: 2 Sleeper bed (kiri dan kanan bawah)
+        $seats->push($this->makeSeat($s, $date, 1, 1, 'AL', 'bed', 'lower', $sleeperPrice));
+        $seats->push($this->makeSeat($s, $date, 1, 1, 'AR', 'bed', 'lower', $sleeperPrice));
 
-        // Baris 3-14: Executive 2-2
-        for ($row = 3; $row <= 14; $row++) {
+        // Baris 2-4: 12 Executive (3 baris x 4)
+        for ($row = 2; $row <= 4; $row++) {
             foreach (['A', 'B', 'C', 'D'] as $col) {
                 $seats->push($this->makeSeat($s, $date, 1, $row, $col, 'seat', 'none', $price));
             }
         }
 
         // ── LANTAI 2 ──────────────────────────────────────────
-        // Baris 1-14: Full executive 2-2
-        for ($row = 1; $row <= 14; $row++) {
+        // Baris 1-8: 32 Executive 2-2 (8 baris x 4)
+        for ($row = 1; $row <= 8; $row++) {
             foreach (['A', 'B', 'C', 'D'] as $col) {
                 $seats->push($this->makeSeat($s, $date, 2, $row, $col, 'seat', 'none', $upperFloorPrice));
             }

@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('email')->nullable();
             
             $table->string('seat_number');
-            $table->foreignId('schedule_seat_id')->nullable()->constrained('seats')->nullOnDelete();
+            $table->foreignId('seat_id')->nullable()->constrained('seats')->nullOnDelete();
             $table->decimal('seat_price', 15, 2)->default(0);
             
             $table->enum('passenger_type', ['adult', 'child'])->default('adult');

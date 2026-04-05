@@ -92,14 +92,14 @@ const hasBeds = computed(() => props.seats.some(s => s.type === 'bed'))
 
 // Aisle width varies by bus type
 const aisleWidth = computed(() => {
-  if (hasBeds.value) return '24px'
-  return '20px'
+  if (hasBeds.value) return '36px'
+  return '32px'
 })
 
 // Bed columns are wider than seat columns
-const bedColumnWidth = computed(() => '72px')
+const bedColumnWidth = computed(() => '80px')
 
-const rowClass      = computed(() => hasBeds.value ? 'py-1' : 'py-0.5')
-const leftGroupClass  = computed(() => hasBeds.value ? 'gap-2' : 'gap-1.5')
-const rightGroupClass = computed(() => hasBeds.value ? 'gap-2' : 'gap-1.5')
+const rowClass      = computed(() => hasBeds.value ? 'py-1.5' : 'py-1')
+const leftGroupClass  = computed(() => hasBeds.value ? 'gap-2.5' : 'gap-2')
+const rightGroupClass = computed(() => hasBeds.value ? 'gap-2.5' : 'gap-2')
 </script>

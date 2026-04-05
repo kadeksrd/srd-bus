@@ -4,7 +4,7 @@
     <!-- Bus shell wrapper -->
     <div class="bus-shell bg-white border-2 border-gray-200 rounded-3xl
                 overflow-hidden shadow-lg relative"
-         style="min-width: 300px; max-width: 360px;">
+         style="min-width: 320px; max-width: 440px; width: 100%;">
 
       <!-- Bus front (windshield) -->
       <div class="bus-front bg-gradient-to-b from-navy-900 to-navy-700 px-6 pt-4 pb-3">
@@ -39,7 +39,7 @@
           v-for="i in windowCount"
           :key="i"
           class="h-4 rounded-md border border-sky-200 bg-sky-100/60"
-          style="width: 22px"
+          style="width: 28px"
         />
       </div>
 
@@ -76,7 +76,7 @@
           v-for="i in windowCount"
           :key="i"
           class="h-4 rounded-md border border-sky-200 bg-sky-100/60"
-          style="width: 22px"
+          style="width: 28px"
         />
       </div>
 

@@ -114,7 +114,7 @@ class TicketService
                     'birth_date'     => $passengerData['birth_date']    ?? null,
                     'phone'          => $passengerData['phone']         ?? null,
                     'seat_number'    => $passengerData['seat_number'],
-                    'schedule_seat_id' => $seat?->id,
+                    'seat_id'        => $seat?->id,
                     'seat_price'     => $seat?->price ?? 0,
                     'passenger_type' => $passengerData['passenger_type'] ?? 'adult',
                     'sort_order'     => $idx,

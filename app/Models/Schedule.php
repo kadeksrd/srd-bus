@@ -81,7 +81,7 @@ class Schedule extends Model
 
     public function seats(): HasMany
     {
-        return $this->hasMany(ScheduleSeat::class);
+        return $this->hasMany(Seat::class);
     }
 
     public function tickets(): HasMany

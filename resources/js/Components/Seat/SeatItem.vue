@@ -50,9 +50,9 @@
     v-else
     class="seat-regular relative flex flex-col flex-shrink-0
            rounded-t-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400
-           transition-all duration-150"
+           transition-all duration-150 w-full"
     :class="seatStateClass"
-    :style="{ width: '44px', height: '48px' }"
+    :style="{ minWidth: '48px', maxWidth: '52px', height: '52px' }"
     :disabled="!isSelectable"
     @click="handleClick"
     @mouseenter="showTip = true"

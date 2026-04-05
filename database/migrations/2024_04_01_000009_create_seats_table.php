@@ -23,6 +23,7 @@ return new class extends Migration
             $table->enum('type', ['seat', 'bed']);                   // seat or sleeper bed
             $table->enum('position', ['upper', 'lower', 'none'])
                   ->default('none');                                  // for beds: upper/lower
+            $table->boolean('is_ladies')->default(false);
 
             // Pricing
             $table->unsignedInteger('price');
@@ -39,6 +40,9 @@ return new class extends Migration
             // Metadata
             $table->foreignId('ticket_id')->nullable()
                   ->constrained()->nullOnDelete();
+            $table->foreignId('held_by_user_id')->nullable()
+                  ->constrained('users')->nullOnDelete();
+            $table->string('held_by_session')->nullable();
             $table->timestamp('held_until')->nullable();
 
             $table->timestamps();
